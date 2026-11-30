@@ -1,0 +1,2506 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Trắc Nghiệm Toán 11 – Học Kì I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-light: #eef2ff;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --emerald-light: #ecfdf5;
+      --amber: #f59e0b;
+      --amber-dark: #b45309;
+      --amber-light: #fffbeb;
+      --rose: #ef4444;
+      --rose-dark: #b91c1c;
+      --rose-light: #fef2f2;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: all 0.18s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #1e3a8a 100%);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(30, 27, 75, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      color: #ffffff;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      font-weight: 800;
+      color: #fcd34d;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #c7d2fe;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .btn-header.primary {
+      background: #4f46e5;
+      border-color: #818cf8;
+    }
+
+    .btn-header.primary:hover {
+      background: #6366f1;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+    }
+
+    /* Hero Banner */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pill-indigo {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #c7d2fe;
+    }
+
+    .pill-emerald {
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      border: 1px solid #a7f3d0;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .global-progress-box {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .link-danger {
+      color: var(--rose);
+      font-weight: 600;
+      font-size: 12.5px;
+      text-decoration: underline;
+    }
+
+    .link-danger:hover {
+      color: var(--rose-dark);
+    }
+
+    /* Settings Box */
+    .settings-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .settings-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: var(--radius-md);
+    }
+
+    .seg-btn {
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-hint {
+      font-size: 12.5px;
+      color: var(--text-subtle);
+      margin-top: 6px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 22px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      border-radius: 999px;
+      transition: 0.25s;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: 0.25s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--primary);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    /* Section Title */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 28px 0 16px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .section-meta {
+      font-size: 13px;
+      color: var(--text-subtle);
+      font-weight: 500;
+    }
+
+    /* Topic Cards Grid */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #a5b4fc;
+    }
+
+    .topic-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .topic-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .theme-indigo .topic-icon { background: var(--primary-light); color: var(--primary); border: 1px solid #c7d2fe; }
+    .theme-blue .topic-icon { background: var(--blue-light); color: var(--blue); border: 1px solid #bfdbfe; }
+    .theme-emerald .topic-icon { background: var(--emerald-light); color: var(--emerald-dark); border: 1px solid #a7f3d0; }
+    .theme-amber .topic-icon { background: var(--amber-light); color: var(--amber-dark); border: 1px solid #fde68a; }
+
+    .topic-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .badge-fresh {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      border: 1px solid #a7f3d0;
+    }
+
+    .badge-done {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--amber-light);
+      color: var(--amber-dark);
+      border: 1px solid #fde68a;
+    }
+
+    .badge-total {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--text-muted);
+    }
+
+    .topic-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .topic-sub {
+      font-size: 13.5px;
+      color: var(--text-subtle);
+      margin-bottom: 14px;
+    }
+
+    .mini-progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .mini-track {
+      height: 7px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .theme-indigo .mini-fill { background: var(--primary); }
+    .theme-blue .mini-fill { background: var(--blue); }
+    .theme-emerald .mini-fill { background: var(--emerald); }
+    .theme-amber .mini-fill { background: var(--amber); }
+
+    .mini-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .count-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-subtle);
+      margin-bottom: 7px;
+    }
+
+    .count-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #f8fafc;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .chip-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .chip-btn.selected {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .topic-footer {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topic-stats-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+
+    .topic-btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-start {
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-indigo .btn-start { background: var(--primary); }
+    .theme-indigo .btn-start:hover { background: var(--primary-dark); }
+    .theme-blue .btn-start { background: var(--blue); }
+    .theme-blue .btn-start:hover { background: #1d4ed8; }
+    .theme-emerald .btn-start { background: var(--emerald); }
+    .theme-emerald .btn-start:hover { background: var(--emerald-dark); }
+    .theme-amber .btn-start { background: #d97706; }
+    .theme-amber .btn-start:hover { background: var(--amber-dark); }
+
+    .btn-share-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: #f1f5f9;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+    }
+
+    .btn-share-icon:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    /* Comprehensive Banner */
+    .mixed-banner {
+      margin-top: 24px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e40af 100%);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .mixed-info {
+      max-width: 560px;
+    }
+
+    .mixed-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .mixed-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .mixed-desc {
+      font-size: 14px;
+      color: #e0e7ff;
+      margin-bottom: 8px;
+    }
+
+    .mixed-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mixed-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .btn-mixed {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .btn-mixed:hover {
+      background: #ffffff;
+      color: #1e1b4b;
+    }
+
+    .btn-mixed.gold {
+      background: #fbbf24;
+      border-color: #fbbf24;
+      color: #1e1b4b;
+      font-weight: 800;
+    }
+
+    .btn-mixed.gold:hover {
+      background: #fcd34d;
+    }
+
+    .link-share-light {
+      color: #c7d2fe;
+      font-size: 12.5px;
+      text-decoration: underline;
+      align-self: flex-end;
+    }
+
+    .link-share-light:hover {
+      color: #ffffff;
+    }
+
+    /* Active Quiz View */
+    .quiz-topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .btn-outline-indigo {
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #c7d2fe;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-outline-indigo:hover {
+      background: #e0e7ff;
+    }
+
+    .btn-submit {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-submit:hover {
+      background: var(--emerald-dark);
+    }
+
+    .quiz-progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .quiz-workspace {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-tag-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-number-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .q-id-badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--text-subtle);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .q-topic-label {
+      font-size: 12px;
+      color: var(--text-subtle);
+      font-weight: 500;
+    }
+
+    .q-body {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    /* Option Buttons */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #818cf8;
+      background: #f5f7ff;
+      transform: translateX(2px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-content {
+      flex: 1;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* Option States */
+    .option-btn.selected-exam {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .option-btn.selected-exam .opt-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-btn.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-light);
+      color: #064e3b;
+      box-shadow: 0 0 0 1px var(--emerald);
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--rose);
+      background: var(--rose-light);
+      color: #7f1d1d;
+      box-shadow: 0 0 0 1px var(--rose);
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.65;
+      background: #f8fafc;
+    }
+
+    .opt-status {
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .opt-status.ok { color: var(--emerald-dark); }
+    .opt-status.no { color: var(--rose-dark); }
+
+    /* Explanation Box */
+    .explanation-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .explanation-box.is-correct {
+      background: var(--emerald-light);
+      border-color: #a7f3d0;
+    }
+
+    .explanation-box.is-wrong {
+      background: var(--amber-light);
+      border-color: #fde68a;
+    }
+
+    .exp-title {
+      font-weight: 800;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .explanation-box.is-correct .exp-title { color: var(--emerald-dark); }
+    .explanation-box.is-wrong .exp-title { color: var(--amber-dark); }
+
+    /* Question Nav Footer */
+    .q-nav-footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-nav-prev {
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-nav-prev:hover:not(:disabled) {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-nav-prev:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-nav-next {
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-nav-next:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Palette Sidebar */
+    .palette-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .palette-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .palette-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .palette-sub {
+      font-size: 11.5px;
+      color: var(--text-subtle);
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .pal-btn {
+      height: 36px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+    }
+
+    .pal-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .pal-btn.answered {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #a5b4fc;
+    }
+
+    .pal-btn.pal-correct {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .pal-btn.pal-wrong {
+      background: var(--rose);
+      color: #ffffff;
+    }
+
+    .pal-btn.current {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      font-weight: 800;
+    }
+
+    .palette-legend {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--text-subtle);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Results Screen */
+    .result-hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .score-card {
+      background: linear-gradient(135deg, #eef2ff 0%, #eff6ff 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .score-main {
+      text-align: center;
+    }
+
+    .score-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+
+    .score-value {
+      font-size: 40px;
+      font-weight: 900;
+      color: #1e1b4b;
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+
+    .score-divider {
+      width: 1px;
+      height: 52px;
+      background: #c7d2fe;
+    }
+
+    .score-details {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .result-actions {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-action {
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-amber { background: var(--amber); color: #ffffff; }
+    .btn-amber:hover { background: #d97706; }
+    .btn-rose { background: var(--rose); color: #ffffff; }
+    .btn-rose:hover { background: var(--rose-dark); }
+    .btn-indigo { background: var(--primary); color: #ffffff; }
+    .btn-indigo:hover { background: var(--primary-dark); }
+    .btn-gray { background: #f1f5f9; color: var(--text-muted); margin-left: auto; }
+    .btn-gray:hover { background: #e2e8f0; color: var(--text); }
+
+    .review-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 26px 0 14px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .review-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-item.is-wrong {
+      border-color: #fecaca;
+    }
+
+    .review-opts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .rev-opt {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rev-opt.rev-correct {
+      background: var(--emerald-light);
+      border-color: #6ee7b7;
+      color: #064e3b;
+      font-weight: 700;
+    }
+
+    .rev-opt.rev-wrong {
+      background: var(--rose-light);
+      border-color: #fca5a5;
+      color: #7f1d1d;
+      font-weight: 700;
+    }
+
+    .rev-exp {
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 60;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(100px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 18px 20px;
+      margin-top: auto;
+      font-size: 12.5px;
+      color: var(--text-subtle);
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .quiz-workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .palette-grid {
+        grid-template-columns: repeat(8, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topics-grid,
+      .review-opts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mixed-btn-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-title {
+        font-size: 21px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .palette-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      .btn-gray {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span style="color:#34d399;font-weight:800;">✓</span>
+    <span id="toast-message">Đã sao chép liên kết!</span>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <button type="button" class="brand" onclick="goHome()">
+        <div class="brand-logo">∑</div>
+        <div>
+          <div class="brand-title">Toán 11 – Học Kì I</div>
+          <div class="brand-sub">Ngân hàng 150 câu trắc nghiệm chuẩn SGK • Chống trùng câu đã làm</div>
+        </div>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" class="btn-header" onclick="shareCurrentContext()">
+          <span>🔗</span>
+          <span>Chia sẻ bộ đề này</span>
+        </button>
+        <button type="button" id="header-home-btn" class="btn-header primary hidden" onclick="goHome()">
+          <span>🏠</span>
+          <span>Trang chủ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main-wrap">
+    <!-- VIEW 1: HOME -->
+    <section id="view-home">
+      <div class="card">
+        <div class="hero-grid">
+          <div>
+            <div class="badge-row">
+              <span class="pill pill-indigo">Ôn thi Cuối Học Kì I • 150 câu chuẩn SGK</span>
+              <span class="pill pill-emerald">✓ Tự động tránh trùng câu đã làm</span>
+            </div>
+            <h1 class="hero-title">Luyện tập & Thử sức Toán 11</h1>
+            <p class="hero-desc">
+              Hệ thống ưu tiên bốc ngẫu nhiên các <strong>câu hỏi bạn chưa làm</strong> trong từng chuyên đề, tự động xáo trộn thứ tự câu và đáp án A, B, C, D kèm lời giải chi tiết từng bước.
+            </p>
+
+            <div class="global-progress-box">
+              <div class="progress-meta">
+                <span>Tiến độ toàn ngân hàng: <strong id="global-completed-text" style="color:var(--primary)">Đã làm 0/150 câu (0%)</strong></span>
+                <button type="button" class="link-danger" onclick="resetAllProgress()">Đặt lại lịch sử đã làm</button>
+              </div>
+              <div class="progress-track">
+                <div id="global-progress-bar" class="progress-fill" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-panel">
+            <div>
+              <span class="settings-label">Chế độ làm bài</span>
+              <div class="segmented">
+                <button type="button" id="mode-btn-practice" class="seg-btn active" onclick="setMode('practice')">Luyện tập</button>
+                <button type="button" id="mode-btn-exam" class="seg-btn" onclick="setMode('exam')">Thi thử</button>
+              </div>
+              <p id="mode-desc" class="mode-hint">Xem ngay đáp án đúng/sai và lời giải chi tiết sau mỗi câu.</p>
+            </div>
+
+            <div class="toggle-row">
+              <span>Bộ đếm thời gian</span>
+              <label class="switch">
+                <input type="checkbox" id="timer-toggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">1. Chọn chuyên đề trọng tâm & Số câu muốn luyện</h2>
+        <span class="section-meta">4 chuyên đề • Tổng 150 câu hỏi</span>
+      </div>
+
+      <div id="topics-grid" class="topics-grid"></div>
+
+      <!-- Comprehensive Quiz Banner -->
+      <div class="mixed-banner">
+        <div class="mixed-info">
+          <div class="mixed-tag">⚡ ĐỀ TỔNG HỢP CUỐI KÌ I</div>
+          <h3 class="mixed-title">Trộn ngẫu nhiên tất cả 4 chuyên đề</h3>
+          <p class="mixed-desc">
+            Ưu tiên chọn các câu chưa làm từ toàn bộ ngân hàng 150 câu Toán 11 HKI để kiểm tra kiến thức toàn diện.
+          </p>
+          <div id="mixed-stats" style="font-size:12.5px;color:#c7d2fe;"></div>
+        </div>
+
+        <div class="mixed-controls">
+          <span style="font-size:12px;font-weight:700;text-transform:uppercase;color:#c7d2fe;">Chọn số lượng câu hỏi:</span>
+          <div class="mixed-btn-grid">
+            <button type="button" class="btn-mixed" onclick="startQuiz('tong-hop', 15)">15 câu</button>
+            <button type="button" class="btn-mixed" onclick="startQuiz('tong-hop', 25)">25 câu</button>
+            <button type="button" class="btn-mixed" onclick="startQuiz('tong-hop', 40)">40 câu</button>
+            <button type="button" class="btn-mixed gold" onclick="startQuiz('tong-hop', 150)">Tất cả (150)</button>
+          </div>
+          <button type="button" class="link-share-light" onclick="shareTopic('tong-hop', 25)">Chia sẻ link đề tổng hợp cho bạn bè</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ -->
+    <section id="view-quiz" class="hidden">
+      <div class="quiz-topbar">
+        <div class="quiz-badges">
+          <span id="quiz-topic-badge" class="pill pill-indigo">Chủ đề</span>
+          <span id="quiz-mode-badge" class="badge-total">Chế độ: Luyện tập</span>
+          <span id="quiz-fresh-badge" class="badge-fresh">Ưu tiên câu mới</span>
+        </div>
+
+        <div class="quiz-actions">
+          <div id="timer-box" class="timer-pill">
+            <span>⏱</span>
+            <span id="timer-display">00:00</span>
+          </div>
+          <button type="button" class="btn-outline-indigo" onclick="reshuffleCurrentQuiz()">↻ Đề mới & Trộn</button>
+          <button type="button" class="btn-submit" onclick="submitQuiz()">Nộp bài</button>
+        </div>
+      </div>
+
+      <div class="quiz-progress-card">
+        <div class="progress-meta">
+          <span>Câu <strong id="current-q-num" style="color:var(--primary)">1</strong> / <span id="total-q-num">15</span></span>
+          <span>Đã chọn đáp án: <strong id="answered-count">0</strong>/<span id="total-q-num-2">15</span></span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="quiz-workspace">
+        <div class="question-card">
+          <div class="q-header">
+            <div class="q-tag-group">
+              <span id="question-tag" class="q-number-badge">Câu 1 / 15</span>
+              <span id="question-bank-id" class="q-id-badge">Mã #1</span>
+            </div>
+            <span id="question-subtopic" class="q-topic-label"></span>
+          </div>
+
+          <div id="question-text" class="q-body"></div>
+
+          <div id="options-container" class="options-list"></div>
+
+          <div id="explanation-box" class="explanation-box hidden">
+            <div id="explanation-header" class="exp-title"></div>
+            <div><strong>Lời giải chi tiết: </strong><span id="explanation-text"></span></div>
+          </div>
+
+          <div class="q-nav-footer">
+            <button type="button" id="prev-btn" class="btn-nav-prev" onclick="prevQuestion()">← Câu trước</button>
+            <button type="button" id="next-btn" class="btn-nav-next" onclick="nextQuestion()">
+              <span id="next-btn-label">Câu tiếp theo →</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="palette-card">
+          <div class="palette-head">
+            <span class="palette-title">Danh sách câu hỏi</span>
+            <span class="palette-sub">Bấm số để chuyển</span>
+          </div>
+
+          <div id="question-palette" class="palette-grid"></div>
+
+          <div class="palette-legend">
+            <span class="legend-item"><span class="dot" style="background:var(--primary)"></span> Đang xem</span>
+            <span class="legend-item" id="legend-answered"><span class="dot" style="background:#c7d2fe"></span> Đã chọn</span>
+            <span class="legend-item hidden" id="legend-correct"><span class="dot" style="background:var(--emerald)"></span> Đúng</span>
+            <span class="legend-item hidden" id="legend-wrong"><span class="dot" style="background:var(--rose)"></span> Sai</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS -->
+    <section id="view-result" class="hidden">
+      <div class="card">
+        <div class="result-hero">
+          <div style="max-width:560px">
+            <span id="result-topic-name" class="pill pill-indigo" style="margin-bottom:10px">Chủ đề</span>
+            <h2 id="result-title" class="hero-title">Hoàn thành bài luyện tập!</h2>
+            <p class="hero-desc" style="margin-bottom:0">
+              Các câu trả lời đúng đã được lưu vào bộ nhớ trình duyệt để tránh lặp lại ở lượt ôn luyện tiếp theo.
+            </p>
+          </div>
+
+          <div class="score-card">
+            <div class="score-main">
+              <div class="score-label">Điểm số (Thang 10)</div>
+              <div id="result-score-10" class="score-value">8,5</div>
+            </div>
+            <div class="score-divider"></div>
+            <div class="score-details">
+              <div style="color:var(--emerald-dark)">✓ Đúng: <strong id="result-correct-count">0</strong></div>
+              <div style="color:var(--rose-dark)">✕ Sai / Bỏ qua: <strong id="result-wrong-count">0</strong></div>
+              <div style="color:var(--text-muted)">⏱ Thời gian: <strong id="result-time">00:00</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn-action btn-amber" onclick="copyChallengeResult()">🏆 Chia sẻ kết quả thách đấu</button>
+          <button type="button" id="retry-wrong-btn" class="btn-action btn-rose" onclick="retryWrongQuestions()">
+            ↻ Làm lại các câu sai (<span id="wrong-btn-count">0</span>)
+          </button>
+          <button type="button" class="btn-action btn-indigo" onclick="reshuffleCurrentQuiz()">⚡ Làm lượt mới (Ưu tiên câu chưa làm)</button>
+          <button type="button" class="btn-action btn-gray" onclick="goHome()">← Về chọn chủ đề</button>
+        </div>
+      </div>
+
+      <div class="review-header">
+        <h3 class="section-title">Xem lại chi tiết bài làm & Lời giải</h3>
+        <div class="filter-group">
+          <button type="button" id="filter-all" class="filter-btn active" onclick="filterReview('all')">Tất cả</button>
+          <button type="button" id="filter-wrong" class="filter-btn" onclick="filterReview('wrong')">Chỉ câu sai</button>
+          <button type="button" id="filter-correct" class="filter-btn" onclick="filterReview('correct')">Chỉ câu đúng</button>
+        </div>
+      </div>
+
+      <div id="review-list"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span>Hệ thống ôn luyện Toán 11 Học kì I • Ngân hàng 150 câu hỏi chuẩn CTGDPT 2018</span>
+      <span>Mẹo: Bấm <strong>Chia sẻ bộ đề này</strong> để gửi đúng bộ câu hỏi đang làm cho bạn bè!</span>
+    </div>
+  </footer>
+
+  <script>
+    const TOPICS = [
+      {
+        id: 'luong-giac',
+        title: 'Chuyên đề 1: Hàm số lượng giác & Phương trình lượng giác',
+        subtitle: 'Đổi đơn vị, đường tròn lượng giác, công thức lượng giác, hàm số & phương trình lượng giác',
+        theme: 'theme-indigo',
+        icon: '∿'
+      },
+      {
+        id: 'cap-so',
+        title: 'Chuyên đề 2: Dãy số, Cấp số cộng & Cấp số nhân',
+        subtitle: 'Dãy tăng giảm, bị chặn, cấp số cộng, cấp số nhân & mô hình tăng trưởng thực tế',
+        theme: 'theme-blue',
+        icon: '∑'
+      },
+      {
+        id: 'gioi-han',
+        title: 'Chuyên đề 3: Giới hạn của dãy số & Tổng CSN lùi vô hạn',
+        subtitle: 'Giới hạn hữu hạn, giới hạn vô cực, nhân liên hợp, lũy thừa & tổng CSN lùi vô hạn',
+        theme: 'theme-emerald',
+        icon: '∞'
+      },
+      {
+        id: 'hinh-hoc',
+        title: 'Chuyên đề 4: Quan hệ song song trong không gian',
+        subtitle: 'Giao tuyến, đường thẳng & mặt phẳng song song, Thalès, phép chiếu song song & thiết diện',
+        theme: 'theme-amber',
+        icon: '△'
+      }
+    ];
+
+    // NGÂN HÀNG ĐÚNG 150 CÂU HỎI (ID 1 -> 150)
+    const QUESTION_BANK = [
+      // ==================== CHUYÊN ĐỀ 1: LƯỢNG GIÁC (38 CÂU: ID 1 -> 38) ====================
+      { id: 1, topic: 'luong-giac', question: 'Giải phương trình $1 - \\cos 2x = 0$.', correct: '$\\{k\\pi \\mid k \\in \\mathbb{Z}\\}$', distractors: ['$\\left\\{\\dfrac{\\pi}{2} + k\\pi \\,\\middle|\\, k \\in \\mathbb{Z}\\right\\}$', '$\\{k2\\pi \\mid k \\in \\mathbb{Z}\\}$', '$\\left\\{\\dfrac{\\pi}{4} + k\\dfrac{\\pi}{2} \\,\\middle|\\, k \\in \\mathbb{Z}\\right\\}$'], explanation: '$1 - \\cos 2x = 0 \\Leftrightarrow \\cos 2x = 1 \\Leftrightarrow 2x = k2\\pi \\Leftrightarrow x = k\\pi$ ($k \\in \\mathbb{Z}$).' },
+      { id: 2, topic: 'luong-giac', question: 'Cho $\\dfrac{\\pi}{2} < \\alpha < \\pi$ và $\\cos \\alpha = -\\dfrac{3}{5}$. Tính giá trị của $\\sin 2\\alpha$.', correct: '$-\\dfrac{24}{25}$', distractors: ['$\\dfrac{24}{25}$', '$-\\dfrac{12}{25}$', '$\\dfrac{7}{25}$'], explanation: 'Vì $\\dfrac{\\pi}{2} < \\alpha < \\pi$ nên $\\sin \\alpha = \\sqrt{1 - \\cos^2\\alpha} = \\dfrac{4}{5}$. Suy ra $\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha = 2 \\cdot \\dfrac{4}{5} \\cdot \\left(-\\dfrac{3}{5}\\right) = -\\dfrac{24}{25}$.' },
+      { id: 3, topic: 'luong-giac', question: 'Tìm tập xác định $D$ của hàm số $y = \\tan\\left(2x - \\dfrac{\\pi}{4}\\right)$.', correct: '$D = \\mathbb{R} \\setminus \\left\\{\\dfrac{3\\pi}{8} + \\dfrac{k\\pi}{2} \\,\\middle|\\, k \\in \\mathbb{Z}\\right\\}$', distractors: ['$D = \\mathbb{R} \\setminus \\left\\{\\dfrac{3\\pi}{8} + k\\pi \\,\\middle|\\, k \\in \\mathbb{Z}\\right\\}$', '$D = \\mathbb{R} \\setminus \\left\\{\\dfrac{\\pi}{8} + \\dfrac{k\\pi}{2} \\,\\middle|\\, k \\in \\mathbb{Z}\\right\\}$', '$D = \\mathbb{R} \\setminus \\left\\{\\dfrac{3\\pi}{4} + k\\pi \\,\\middle|\\, k \\in \\mathbb{Z}\\right\\}$'], explanation: 'Điều kiện: $2x - \\dfrac{\\pi}{4} \\neq \\dfrac{\\pi}{2} + k\\pi \\Leftrightarrow x \\neq \\dfrac{3\\pi}{8} + \\dfrac{k\\pi}{2}$ ($k \\in \\mathbb{Z}$).' },
+      { id: 4, topic: 'luong-giac', question: 'Trên đường tròn lượng giác, điểm $M$ biểu diễn góc $\\dfrac{\\pi}{6}$. Điểm $N$ đối xứng với $M$ qua gốc tọa độ $O$ biểu diễn góc nào?', correct: '$\\dfrac{7\\pi}{6}$', distractors: ['$-\\dfrac{\\pi}{6}$', '$\\dfrac{5\\pi}{6}$', '$\\dfrac{2\\pi}{3}$'], explanation: 'Hai điểm đối xứng qua tâm $O$ biểu diễn hai góc hơn kém nhau $\\pi$, nên $N$ biểu diễn góc $\\dfrac{\\pi}{6} + \\pi = \\dfrac{7\\pi}{6}$.' },
+      { id: 5, topic: 'luong-giac', question: 'Cho $\\tan \\alpha = 5$. Tính giá trị biểu thức $M = \\dfrac{\\tan \\alpha - 1}{(\\tan^3 \\alpha + 3)\\cos^2 \\alpha + 2\\tan \\alpha}$.', correct: '$\\dfrac{26}{97}$', distractors: ['$\\dfrac{4}{15}$', '$\\dfrac{13}{48}$', '$\\dfrac{26}{103}$'], explanation: 'Ta có $\\cos^2\\alpha = \\dfrac{1}{1+\\tan^2\\alpha} = \\dfrac{1}{26}$. Thay vào: $M = \\dfrac{4}{128/26 + 10} = \\dfrac{26}{97}$.' },
+      { id: 6, topic: 'luong-giac', question: 'Đổi số đo góc $135^\\circ$ sang đơn vị radian ta được kết quả là:', correct: '$\\dfrac{3\\pi}{4}$', distractors: ['$\\dfrac{2\\pi}{3}$', '$\\dfrac{5\\pi}{6}$', '$\\dfrac{3\\pi}{2}$'], explanation: 'Áp dụng $a^\\circ = \\dfrac{a\\pi}{180}$, ta được $135^\\circ = \\dfrac{135\\pi}{180} = \\dfrac{3\\pi}{4}$.' },
+      { id: 7, topic: 'luong-giac', question: 'Đổi số đo góc $\\dfrac{5\\pi}{12}$ rad sang đơn vị độ ta được:', correct: '$75^\\circ$', distractors: ['$60^\\circ$', '$105^\\circ$', '$45^\\circ$'], explanation: '$\\dfrac{5\\pi}{12}\\text{ rad} = \\left(\\dfrac{5 \\cdot 180}{12}\\right)^\\circ = 75^\\circ$.' },
+      { id: 8, topic: 'luong-giac', question: 'Trên đường tròn bán kính $R = 6\\text{ cm}$, độ dài của cung tròn có số đo $\\alpha = \\dfrac{\\pi}{3}$ bằng:', correct: '$2\\pi\\text{ cm}$', distractors: ['$3\\pi\\text{ cm}$', '$6\\pi\\text{ cm}$', '$\\pi\\text{ cm}$'], explanation: 'Độ dài cung tròn là $l = R\\alpha = 6 \\cdot \\dfrac{\\pi}{3} = 2\\pi\\text{ cm}$.' },
+      { id: 9, topic: 'luong-giac', question: 'Một bánh xe có bán kính $25\\text{ cm}$ quay được một góc $120^\\circ$. Quãng đường một điểm trên vành bánh xe đi được bằng:', correct: '$\\dfrac{50\\pi}{3}\\text{ cm}$', distractors: ['$\\dfrac{25\\pi}{3}\\text{ cm}$', '$50\\pi\\text{ cm}$', '$\\dfrac{100\\pi}{3}\\text{ cm}$'], explanation: 'Đổi $120^\\circ = \\dfrac{2\\pi}{3}$ rad. Quãng đường $l = R\\alpha = 25 \\cdot \\dfrac{2\\pi}{3} = \\dfrac{50\\pi}{3}\\text{ cm}$.' },
+      { id: 10, topic: 'luong-giac', question: 'Theo hệ thức Chasles, với ba tia $Ou, Ov, Ow$ và $k \\in \\mathbb{Z}$, đẳng thức nào sau đây đúng?', correct: '$\\text{sd}(Ou, Ov) + \\text{sd}(Ov, Ow) = \\text{sd}(Ou, Ow) + k2\\pi$', distractors: ['$\\text{sd}(Ou, Ov) - \\text{sd}(Ov, Ow) = \\text{sd}(Ou, Ow) + k2\\pi$', '$\\text{sd}(Ou, Ov) + \\text{sd}(Ou, Ow) = \\text{sd}(Ov, Ow) + k2\\pi$', '$\\text{sd}(Ou, Ov) + \\text{sd}(Ov, Ow) = \\text{sd}(Ow, Ou) + k2\\pi$'], explanation: 'Hệ thức Chasles: $\\text{sd}(Ou, Ov) + \\text{sd}(Ov, Ow) = \\text{sd}(Ou, Ow) + k2\\pi$ ($k \\in \\mathbb{Z}$).' },
+      { id: 11, topic: 'luong-giac', question: 'Trên đường tròn lượng giác, điểm $M$ biểu diễn góc $\\dfrac{\\pi}{3}$. Điểm $P$ đối xứng với $M$ qua trục hoành $Ox$ biểu diễn góc nào?', correct: '$-\\dfrac{\\pi}{3}$', distractors: ['$\\dfrac{2\\pi}{3}$', '$\\dfrac{4\\pi}{3}$', '$\\dfrac{5\\pi}{6}$'], explanation: 'Hai điểm đối xứng qua trục $Ox$ biểu diễn hai góc đối nhau $\\alpha$ và $-\\alpha$, nên $P$ biểu diễn góc $-\\dfrac{\\pi}{3}$.' },
+      { id: 12, topic: 'luong-giac', question: 'Trên đường tròn lượng giác, điểm $M$ biểu diễn góc $\\dfrac{\\pi}{4}$. Điểm $Q$ đối xứng với $M$ qua trục tung $Oy$ biểu diễn góc nào?', correct: '$\\dfrac{3\\pi}{4}$', distractors: ['$-\\dfrac{\\pi}{4}$', '$\\dfrac{5\\pi}{4}$', '$-\\dfrac{3\\pi}{4}$'], explanation: 'Hai điểm đối xứng qua trục $Oy$ biểu diễn hai góc bù nhau $\\alpha$ và $\\pi - \\alpha = \\pi - \\dfrac{\\pi}{4} = \\dfrac{3\\pi}{4}$.' },
+      { id: 13, topic: 'luong-giac', question: 'Cho góc lượng giác $\\alpha$ có điểm biểu diễn nằm ở góc phần tư thứ III ($\\pi < \\alpha < \\dfrac{3\\pi}{2}$). Khẳng định nào đúng?', correct: '$\\sin \\alpha < 0$ và $\\cos \\alpha < 0$', distractors: ['$\\sin \\alpha > 0$ và $\\cos \\alpha < 0$', '$\\sin \\alpha < 0$ và $\\cos \\alpha > 0$', '$\\sin \\alpha > 0$ và $\\cos \\alpha > 0$'], explanation: 'Ở góc phần tư thứ III, hoành độ và tung độ đều âm nên $\\sin \\alpha < 0$ và $\\cos \\alpha < 0$.' },
+      { id: 14, topic: 'luong-giac', question: 'Cho $\\sin \\alpha = \\dfrac{1}{3}$ với $0 < \\alpha < \\dfrac{\\pi}{2}$. Tính giá trị của $\\cos \\alpha$.', correct: '$\\dfrac{2\\sqrt{2}}{3}$', distractors: ['$-\\dfrac{2\\sqrt{2}}{3}$', '$\\dfrac{8}{9}$', '$\\dfrac{\\sqrt{2}}{3}$'], explanation: 'Vì $0 < \\alpha < \\dfrac{\\pi}{2}$ nên $\\cos \\alpha = \\sqrt{1 - \\sin^2\\alpha} = \\sqrt{1 - \\dfrac{1}{9}} = \\dfrac{2\\sqrt{2}}{3}$.' },
+      { id: 15, topic: 'luong-giac', question: 'Tính giá trị của $\\cos \\dfrac{5\\pi}{6}$.', correct: '$-\\dfrac{\\sqrt{3}}{2}$', distractors: ['$\\dfrac{\\sqrt{3}}{2}$', '$-\\dfrac{1}{2}$', '$\\dfrac{1}{2}$'], explanation: '$\\cos \\dfrac{5\\pi}{6} = \\cos\\left(\\pi - \\dfrac{\\pi}{6}\\right) = -\\cos \\dfrac{\\pi}{6} = -\\dfrac{\\sqrt{3}}{2}$.' },
+      { id: 16, topic: 'luong-giac', question: 'Rút gọn biểu thức $A = \\cos(\\pi - \\alpha) + \\sin\\left(\\dfrac{\\pi}{2} - \\alpha\\right)$.', correct: '$0$', distractors: ['$2\\cos \\alpha$', '$-2\\cos \\alpha$', '$2\\sin \\alpha$'], explanation: '$\\cos(\\pi - \\alpha) = -\\cos\\alpha$ và $\\sin\\left(\\dfrac{\\pi}{2} - \\alpha\\right) = \\cos\\alpha$, nên $A = -\\cos\\alpha + \\cos\\alpha = 0$.' },
+      { id: 17, topic: 'luong-giac', question: 'Khẳng định nào sau đây <strong>sai</strong> với mọi góc lượng giác $\\alpha$ làm các biểu thức có nghĩa?', correct: '$\\tan(\\pi + \\alpha) = -\\tan \\alpha$', distractors: ['$\\sin(-\\alpha) = -\\sin \\alpha$', '$\\cos(-\\alpha) = \\cos \\alpha$', '$\\cot\\left(\\dfrac{\\pi}{2} - \\alpha\\right) = \\tan \\alpha$'], explanation: 'Với hai góc hơn kém $\\pi$, $\\tan(\\pi + \\alpha) = \\tan \\alpha$ (giữ nguyên dấu).' },
+      { id: 18, topic: 'luong-giac', question: 'Tính giá trị đúng của $\\cos 75^\\circ$.', correct: '$\\dfrac{\\sqrt{6} - \\sqrt{2}}{4}$', distractors: ['$\\dfrac{\\sqrt{6} + \\sqrt{2}}{4}$', '$\\dfrac{\\sqrt{2} - \\sqrt{6}}{4}$', '$\\dfrac{\\sqrt{3} - 1}{2}$'], explanation: '$\\cos 75^\\circ = \\cos(45^\\circ + 30^\\circ) = \\cos 45^\\circ \\cos 30^\\circ - \\sin 45^\\circ \\sin 30^\\circ = \\dfrac{\\sqrt{6} - \\sqrt{2}}{4}$.' },
+      { id: 19, topic: 'luong-giac', question: 'Tính giá trị đúng của $\\sin 15^\\circ$.', correct: '$\\dfrac{\\sqrt{6} - \\sqrt{2}}{4}$', distractors: ['$\\dfrac{\\sqrt{6} + \\sqrt{2}}{4}$', '$\\dfrac{1}{4}$', '$\\dfrac{\\sqrt{3} - 1}{4}$'], explanation: '$\\sin 15^\\circ = \\sin(45^\\circ - 30^\\circ) = \\sin 45^\\circ \\cos 30^\\circ - \\cos 45^\\circ \\sin 30^\\circ = \\dfrac{\\sqrt{6} - \\sqrt{2}}{4}$.' },
+      { id: 20, topic: 'luong-giac', question: 'Cho $\\tan a = 2$ và $\\tan b = 3$. Tính giá trị của $\\tan(a + b)$.', correct: '$-1$', distractors: ['$1$', '$5$', '$-\\dfrac{5}{7}$'], explanation: '$\\tan(a + b) = \\dfrac{\\tan a + \\tan b}{1 - \\tan a \\tan b} = \\dfrac{2 + 3}{1 - 2 \\cdot 3} = -1$.' },
+      { id: 21, topic: 'luong-giac', question: 'Công thức nhân đôi nào sau đây <strong>sai</strong>?', correct: '$\\cos 2a = 1 - 2\\cos^2 a$', distractors: ['$\\cos 2a = \\cos^2 a - \\sin^2 a$', '$\\cos 2a = 2\\cos^2 a - 1$', '$\\cos 2a = 1 - 2\\sin^2 a$'], explanation: 'Ta có $\\cos 2a = \\cos^2 a - \\sin^2 a = 2\\cos^2 a - 1 = 1 - 2\\sin^2 a$, nên $1 - 2\\cos^2 a$ là sai.' },
+      { id: 22, topic: 'luong-giac', question: 'Cho $\\sin \\alpha = \\dfrac{2}{3}$. Tính giá trị của $\\cos 2\\alpha$.', correct: '$\\dfrac{1}{9}$', distractors: ['$-\\dfrac{1}{9}$', '$\\dfrac{5}{9}$', '$\\dfrac{4\\sqrt{5}}{9}$'], explanation: '$\\cos 2\\alpha = 1 - 2\\sin^2\\alpha = 1 - 2 \\cdot \\left(\\dfrac{2}{3}\\right)^2 = 1 - \\dfrac{8}{9} = \\dfrac{1}{9}$.' },
+      { id: 23, topic: 'luong-giac', question: 'Công thức hạ bậc của $\\sin^2 a$ là:', correct: '$\\dfrac{1 - \\cos 2a}{2}$', distractors: ['$\\dfrac{1 + \\cos 2a}{2}$', '$\\dfrac{1 - \\sin 2a}{2}$', '$1 - \\cos 2a$'], explanation: 'Theo công thức hạ bậc: $\\sin^2 a = \\dfrac{1 - \\cos 2a}{2}$.' },
+      { id: 24, topic: 'luong-giac', question: 'Tính giá trị của biểu thức $P = 2\\cos 15^\\circ \\cos 75^\\circ$.', correct: '$\\dfrac{1}{2}$', distractors: ['$\\dfrac{\\sqrt{3}}{2}$', '$1$', '$\\dfrac{\\sqrt{2}}{2}$'], explanation: '$2\\cos 15^\\circ \\cos 75^\\circ = \\cos(75^\\circ - 15^\\circ) + \\cos(75^\\circ + 15^\\circ) = \\cos 60^\\circ + \\cos 90^\\circ = \\dfrac{1}{2}$.' },
+      { id: 25, topic: 'luong-giac', question: 'Biến đổi hiệu $\\cos a - \\cos b$ thành tích ta được:', correct: '$-2\\sin \\dfrac{a+b}{2} \\sin \\dfrac{a-b}{2}$', distractors: ['$2\\sin \\dfrac{a+b}{2} \\sin \\dfrac{a-b}{2}$', '$2\\cos \\dfrac{a+b}{2} \\cos \\dfrac{a-b}{2}$', '$-2\\cos \\dfrac{a+b}{2} \\sin \\dfrac{a-b}{2}$'], explanation: 'Công thức tổng thành tích: $\\cos a - \\cos b = -2\\sin \\dfrac{a+b}{2} \\sin \\dfrac{a-b}{2}$.' },
+      { id: 26, topic: 'luong-giac', question: 'Tìm tập xác định $D$ của hàm số $y = \\cot\\left(3x + \\dfrac{\\pi}{6}\\right)$.', correct: '$D = \\mathbb{R} \\setminus \\left\\{-\\dfrac{\\pi}{18} + \\dfrac{k\\pi}{3} \\,\\middle|\\, k \\in \\mathbb{Z}\\right\\}$', distractors: ['$D = \\mathbb{R} \\setminus \\left\\{\\dfrac{\\pi}{9} + \\dfrac{k\\pi}{3} \\,\\middle|\\, k \\in \\mathbb{Z}\\right\\}$', '$D = \\mathbb{R} \\setminus \\left\\{-\\dfrac{\\pi}{18} + k\\pi \\,\\middle|\\, k \\in \\mathbb{Z}\\right\\}$', '$D = \\mathbb{R} \\setminus \\left\\{\\dfrac{\\pi}{6} + \\dfrac{k\\pi}{3} \\,\\middle|\\, k \\in \\mathbb{Z}\\right\\}$'], explanation: 'Điều kiện: $3x + \\dfrac{\\pi}{6} \\neq k\\pi \\Leftrightarrow x \\neq -\\dfrac{\\pi}{18} + \\dfrac{k\\pi}{3}$ ($k \\in \\mathbb{Z}$).' },
+      { id: 27, topic: 'luong-giac', question: 'Tìm tập xác định $D$ của hàm số $y = \\dfrac{1}{\\sin x - \\cos x}$.', correct: '$D = \\mathbb{R} \\setminus \\left\\{\\dfrac{\\pi}{4} + k\\pi \\,\\middle|\\, k \\in \\mathbb{Z}\\right\\}$', distractors: ['$D = \\mathbb{R} \\setminus \\left\\{\\dfrac{\\pi}{4} + k2\\pi \\,\\middle|\\, k \\in \\mathbb{Z}\\right\\}$', '$D = \\mathbb{R} \\setminus \\left\\{-\\dfrac{\\pi}{4} + k\\pi \\,\\middle|\\, k \\in \\mathbb{Z}\\right\\}$', '$D = \\mathbb{R} \\setminus \\{k\\pi \\mid k \\in \\mathbb{Z}\\}$'], explanation: 'Điều kiện: $\\sin x - \\cos x \\neq 0 \\Leftrightarrow \\tan x \\neq 1 \\Leftrightarrow x \\neq \\dfrac{\\pi}{4} + k\\pi$ ($k \\in \\mathbb{Z}$).' },
+      { id: 28, topic: 'luong-giac', question: 'Trong các hàm số sau, hàm số nào là hàm số chẵn?', correct: '$y = \\cos x$', distractors: ['$y = \\sin x$', '$y = \\tan x$', '$y = \\cot x$'], explanation: 'Hàm số $y = \\cos x$ có tập xác định $\\mathbb{R}$ và $\\cos(-x) = \\cos x$ nên là hàm số chẵn.' },
+      { id: 29, topic: 'luong-giac', question: 'Tìm tập giá trị của hàm số $y = 3\\sin x - 2$.', correct: '$[-5; 1]$', distractors: ['$[-3; 3]$', '$[-1; 1]$', '$[-2; 4]$'], explanation: 'Do $-1 \\le \\sin x \\le 1$ nên $-5 \\le 3\\sin x - 2 \\le 1$. Tập giá trị là $[-5; 1]$.' },
+      { id: 30, topic: 'luong-giac', question: 'Tìm giá trị lớn nhất $M$ và giá trị nhỏ nhất $m$ của hàm số $y = 4 - 2\\cos 3x$.', correct: '$M = 6,\\ m = 2$', distractors: ['$M = 4,\\ m = 2$', '$M = 6,\\ m = -2$', '$M = 2,\\ m = -2$'], explanation: 'Vì $-1 \\le \\cos 3x \\le 1$ nên $2 \\le 4 - 2\\cos 3x \\le 6 \\Rightarrow M = 6, m = 2$.' },
+      { id: 31, topic: 'luong-giac', question: 'Tìm chu kì tuần hoàn $T$ của hàm số $y = \\sin\\left(3x + \\dfrac{\\pi}{6}\\right)$.', correct: '$T = \\dfrac{2\\pi}{3}$', distractors: ['$T = 2\\pi$', '$T = \\dfrac{\\pi}{3}$', '$T = 6\\pi$'], explanation: 'Chu kì của hàm $y = \\sin(ax + b)$ là $T = \\dfrac{2\\pi}{|a|} = \\dfrac{2\\pi}{3}$.' },
+      { id: 32, topic: 'luong-giac', question: 'Tìm chu kì tuần hoàn $T$ của hàm số $y = \\tan(2x - 1)$.', correct: '$T = \\dfrac{\\pi}{2}$', distractors: ['$T = \\pi$', '$T = 2\\pi$', '$T = \\dfrac{\\pi}{4}$'], explanation: 'Chu kì của hàm $y = \\tan(ax + b)$ là $T = \\dfrac{\\pi}{|a|} = \\dfrac{\\pi}{2}$.' },
+      { id: 33, topic: 'luong-giac', question: 'Hàm số $y = \\sin x$ đồng biến trên khoảng nào dưới đây?', correct: '$\\left(-\\dfrac{\\pi}{2}; \\dfrac{\\pi}{2}\\right)$', distractors: ['$\\left(\\dfrac{\\pi}{2}; \\dfrac{3\\pi}{2}\\right)$', '$(0; \\pi)$', '$(-\\pi; 0)$'], explanation: 'Hàm số $y = \\sin x$ đồng biến trên các khoảng $\\left(-\\dfrac{\\pi}{2} + k2\\pi; \\dfrac{\\pi}{2} + k2\\pi\\right)$.' },
+      { id: 34, topic: 'luong-giac', question: 'Giải phương trình $\\sin 2x = \\dfrac{1}{2}$.', correct: '$x = \\dfrac{\\pi}{12} + k\\pi$ hoặc $x = \\dfrac{5\\pi}{12} + k\\pi$ ($k \\in \\mathbb{Z}$)', distractors: ['$x = \\dfrac{\\pi}{6} + k2\\pi$ hoặc $x = \\dfrac{5\\pi}{6} + k2\\pi$ ($k \\in \\mathbb{Z}$)', '$x = \\pm \\dfrac{\\pi}{12} + k\\pi$ ($k \\in \\mathbb{Z}$)', '$x = \\dfrac{\\pi}{12} + k2\\pi$ hoặc $x = \\dfrac{5\\pi}{12} + k2\\pi$ ($k \\in \\mathbb{Z}$)'], explanation: '$\\sin 2x = \\sin \\dfrac{\\pi}{6} \\Leftrightarrow 2x = \\dfrac{\\pi}{6} + k2\\pi$ hoặc $2x = \\dfrac{5\\pi}{6} + k2\\pi \\Leftrightarrow x = \\dfrac{\\pi}{12} + k\\pi$ hoặc $x = \\dfrac{5\\pi}{12} + k\\pi$.' },
+      { id: 35, topic: 'luong-giac', question: 'Giải phương trình $\\cos\\left(x - \\dfrac{\\pi}{3}\\right) = -\\dfrac{\\sqrt{2}}{2}$.', correct: '$x = \\dfrac{13\\pi}{12} + k2\\pi$ hoặc $x = -\\dfrac{5\\pi}{12} + k2\\pi$ ($k \\in \\mathbb{Z}$)', distractors: ['$x = \\pm \\dfrac{3\\pi}{4} + k2\\pi$ ($k \\in \\mathbb{Z}$)', '$x = \\dfrac{7\\pi}{12} + k2\\pi$ hoặc $x = \\dfrac{\\pi}{12} + k2\\pi$ ($k \\in \\mathbb{Z}$)', '$x = \\dfrac{13\\pi}{12} + k\\pi$ hoặc $x = -\\dfrac{5\\pi}{12} + k\\pi$ ($k \\in \\mathbb{Z}$)'], explanation: '$x - \\dfrac{\\pi}{3} = \\pm \\dfrac{3\\pi}{4} + k2\\pi \\Leftrightarrow x = \\dfrac{13\\pi}{12} + k2\\pi$ hoặc $x = -\\dfrac{5\\pi}{12} + k2\\pi$ ($k \\in \\mathbb{Z}$).' },
+      { id: 36, topic: 'luong-giac', question: 'Giải phương trình $\\tan 3x = \\sqrt{3}$.', correct: '$x = \\dfrac{\\pi}{9} + \\dfrac{k\\pi}{3}$ ($k \\in \\mathbb{Z}$)', distractors: ['$x = \\dfrac{\\pi}{3} + k\\pi$ ($k \\in \\mathbb{Z}$)', '$x = \\dfrac{\\pi}{18} + \\dfrac{k\\pi}{3}$ ($k \\in \\mathbb{Z}$)', '$x = \\dfrac{\\pi}{9} + k\\pi$ ($k \\in \\mathbb{Z}$)'], explanation: '$\\tan 3x = \\tan \\dfrac{\\pi}{3} \\Leftrightarrow 3x = \\dfrac{\\pi}{3} + k\\pi \\Leftrightarrow x = \\dfrac{\\pi}{9} + \\dfrac{k\\pi}{3}$ ($k \\in \\mathbb{Z}$).' },
+      { id: 37, topic: 'luong-giac', question: 'Giải phương trình $\\cot\\left(2x + \\dfrac{\\pi}{4}\\right) = -1$.', correct: '$x = -\\dfrac{\\pi}{4} + \\dfrac{k\\pi}{2}$ ($k \\in \\mathbb{Z}$)', distractors: ['$x = \\dfrac{k\\pi}{2}$ ($k \\in \\mathbb{Z}$)', '$x = -\\dfrac{\\pi}{4} + k\\pi$ ($k \\in \\mathbb{Z}$)', '$x = \\dfrac{\\pi}{4} + \\dfrac{k\\pi}{2}$ ($k \\in \\mathbb{Z}$)'], explanation: '$2x + \\dfrac{\\pi}{4} = -\\dfrac{\\pi}{4} + k\\pi \\Leftrightarrow 2x = -\\dfrac{\\pi}{2} + k\\pi \\Leftrightarrow x = -\\dfrac{\\pi}{4} + \\dfrac{k\\pi}{2}$ ($k \\in \\mathbb{Z}$).' },
+      { id: 38, topic: 'luong-giac', question: 'Số nghiệm của phương trình $\\sin 2x = 0$ thuộc đoạn $[0; 2\\pi]$ là:', correct: '$5$ nghiệm', distractors: ['$4$ nghiệm', '$3$ nghiệm', '$2$ nghiệm'], explanation: '$\\sin 2x = 0 \\Leftrightarrow x = \\dfrac{k\\pi}{2}$. Trên $[0; 2\\pi]$, $0 \\le \\dfrac{k\\pi}{2} \\le 2\\pi \\Leftrightarrow k \\in \\{0; 1; 2; 3; 4\\}$ ($5$ nghiệm).' },
+
+      // ==================== CHUYÊN ĐỀ 2: DÃY SỐ, CSC & CSN (38 CÂU: ID 39 -> 76) ====================
+      { id: 39, topic: 'cap-so', question: 'Cho cấp số nhân $(u_n)$ có $u_1 = 1$ và $q = 2$. Số $1024$ là số hạng thứ mấy?', correct: 'Số hạng thứ $11$', distractors: ['Số hạng thứ $10$', 'Số hạng thứ $9$', 'Số hạng thứ $12$'], explanation: '$u_n = 2^{n-1} = 1024 = 2^{10} \\Rightarrow n - 1 = 10 \\Rightarrow n = 11$.' },
+      { id: 40, topic: 'cap-so', question: 'Cho cấp số cộng $(u_n)$ có $u_1 = -3$ và $u_6 = 27$. Tính công sai $d$.', correct: '$d = 6$', distractors: ['$d = 5$', '$d = -6$', '$d = 7$'], explanation: '$u_6 = u_1 + 5d \\Leftrightarrow 27 = -3 + 5d \\Rightarrow d = 6$.' },
+      { id: 41, topic: 'cap-so', question: 'Cho cấp số nhân $(u_n)$ với $u_1 = 5$ và $q = -2$. Tính số hạng thứ sáu $u_6$.', correct: '$-160$', distractors: ['$160$', '$-320$', '$320$'], explanation: '$u_6 = u_1 q^5 = 5 \\cdot (-2)^5 = -160$.' },
+      { id: 42, topic: 'cap-so', question: 'Cho cấp số cộng $(u_n)$ có $u_3 + u_9 = 28$. Tính tổng $11$ số hạng đầu tiên $S_{11}$.', correct: '$154$', distractors: ['$308$', '$140$', '$77$'], explanation: '$u_1 + u_{11} = u_3 + u_9 = 28 \\Rightarrow S_{11} = \\dfrac{11(u_1 + u_{11})}{2} = \\dfrac{11 \\cdot 28}{2} = 154$.' },
+      { id: 43, topic: 'cap-so', question: 'Dãy số nào dưới đây <strong>không</strong> phải là cấp số nhân?', correct: '$1;\\ 2;\\ 3;\\ 4;\\ 5$', distractors: ['$2;\\ 4;\\ 8;\\ 16;\\ 32$', '$3;\\ -3;\\ 3;\\ -3;\\ 3$', '$-1;\\ 2;\\ -4;\\ 8;\\ -16$'], explanation: 'Dãy $1; 2; 3; 4; 5$ là cấp số cộng với $d = 1$, không phải cấp số nhân vì $\\dfrac{2}{1} \\neq \\dfrac{3}{2}$.' },
+      { id: 44, topic: 'cap-so', question: 'Cho cấp số cộng $(u_n)$ có $u_1 = 3$ và $d = -2$. Tìm số hạng thứ năm $u_5$.', correct: '$-5$', distractors: ['$-7$', '$11$', '$-3$'], explanation: '$u_5 = u_1 + 4d = 3 + 4(-2) = -5$.' },
+      { id: 45, topic: 'cap-so', question: 'Tính tổng $5$ số hạng đầu của cấp số nhân $(u_n)$ có $u_1 = 2$ và $q = -4$.', correct: '$410$', distractors: ['$-410$', '$512$', '$205$'], explanation: '$S_5 = u_1 \\dfrac{1 - q^5}{1 - q} = 2 \\cdot \\dfrac{1 - (-4)^5}{1 + 4} = 410$.' },
+      { id: 46, topic: 'cap-so', question: 'Cho cấp số nhân $(u_n)$ có $u_1 + u_5 = 272$ và $u_{20} = 8u_{17}$ ($q \\neq 0$). Tìm công bội $q$.', correct: '$q = 2$', distractors: ['$q = -2$', '$q = 4$', '$q = 8$'], explanation: '$u_{20} = q^3 u_{17} = 8u_{17} \\Rightarrow q^3 = 8 \\Rightarrow q = 2$.' },
+      { id: 47, topic: 'cap-so', question: 'Cho cấp số cộng $(u_n)$ có $u_n = 3n + 5$. Công sai $d$ bằng bao nhiêu?', correct: '$3$', distractors: ['$5$', '$8$', '$-3$'], explanation: '$d = u_{n+1} - u_n = [3(n+1) + 5] - (3n + 5) = 3$.' },
+      { id: 48, topic: 'cap-so', question: 'Cho cấp số nhân có $u_1 = 3$ và $q = -2$. Số $3072$ là số hạng thứ bao nhiêu?', correct: '$11$', distractors: ['$10$', '$12$', '$9$'], explanation: '$3(-2)^{n-1} = 3072 \\Leftrightarrow (-2)^{n-1} = 1024 = (-2)^{10} \\Rightarrow n = 11$.' },
+      { id: 49, topic: 'cap-so', question: 'Cho cấp số nhân $(u_n)$ có $q > 0$, $u_1 + u_4 = 11$ và $u_3 + u_6 = 99$. Tìm $q$.', correct: '$q = 3$', distractors: ['$q = 9$', '$q = 2$', '$q = 4$'], explanation: '$u_3 + u_6 = q^2(u_1 + u_4) \\Leftrightarrow 99 = 11q^2 \\Rightarrow q^2 = 9 \\Rightarrow q = 3$ (do $q > 0$).' },
+      { id: 50, topic: 'cap-so', question: 'Cho cấp số nhân $(u_n)$ có $q > 0$, $u_1 + u_5 = 9$ và $u_3 + u_7 = 144$. Tìm $q$.', correct: '$q = 4$', distractors: ['$q = 2$', '$q = 16$', '$q = 8$'], explanation: '$u_3 + u_7 = q^2(u_1 + u_5) \\Leftrightarrow 144 = 9q^2 \\Rightarrow q^2 = 16 \\Rightarrow q = 4$ (do $q > 0$).' },
+      { id: 51, topic: 'cap-so', question: 'Cho dãy số $(u_n)$ xác định bởi $u_1 = 2$ và $u_{n+1} = 2u_n + 1$. Số hạng $u_4$ bằng:', correct: '$23$', distractors: ['$11$', '$47$', '$15$'], explanation: '$u_2 = 5$, $u_3 = 11$, $u_4 = 2(11) + 1 = 23$.' },
+      { id: 52, topic: 'cap-so', question: 'Xét tính tăng, giảm và bị chặn của dãy số $(u_n)$ với $u_n = \\dfrac{n}{n + 1}$ ($n \\in \\mathbb{N}^*$). Khẳng định nào đúng?', correct: 'Dãy số tăng và bị chặn', distractors: ['Dãy số giảm và bị chặn', 'Dãy số tăng và không bị chặn trên', 'Dãy số không tăng, không giảm'], explanation: '$u_{n+1} - u_n = \\dfrac{1}{(n+1)(n+2)} > 0$ và $0 < u_n < 1$ nên dãy tăng và bị chặn.' },
+      { id: 53, topic: 'cap-so', question: 'Dãy số $(u_n)$ nào dưới đây là dãy số giảm?', correct: '$u_n = \\dfrac{3n + 5}{n + 1}$', distractors: ['$u_n = n^2 + 1$', '$u_n = 3^n$', '$u_n = \\dfrac{n}{n + 1}$'], explanation: '$u_n = 3 + \\dfrac{2}{n+1}$ giảm khi $n$ tăng.' },
+      { id: 54, topic: 'cap-so', question: 'Dãy số $(u_n)$ với $u_n = (-1)^n \\cdot 5$ có tính chất nào sau đây?', correct: 'Bị chặn nhưng không tăng, không giảm', distractors: ['Dãy số tăng và bị chặn', 'Dãy số giảm và bị chặn', 'Không bị chặn trên'], explanation: '$-5 \\le u_n \\le 5$ nên bị chặn, nhưng dấu đan xen nên không đơn điệu.' },
+      { id: 55, topic: 'cap-so', question: 'Cho cấp số cộng hữu hạn $8;\\ 11;\\ 14;\\ 17;\\ 20$. Tổng của $5$ số hạng này bằng:', correct: '$70$', distractors: ['$65$', '$75$', '$84$'], explanation: '$S_5 = \\dfrac{5(8 + 20)}{2} = 70$.' },
+      { id: 56, topic: 'cap-so', question: 'Cho cấp số cộng $(u_n)$ biết $u_2 = 5$ và $u_6 = 17$. Tính công sai $d$.', correct: '$d = 3$', distractors: ['$d = 4$', '$d = 2$', '$d = 12$'], explanation: '$d = \\dfrac{u_6 - u_2}{6 - 2} = \\dfrac{17 - 5}{4} = 3$.' },
+      { id: 57, topic: 'cap-so', question: 'Cho cấp số cộng $(u_n)$ có $u_1 = -2$ và $d = 3$. Tính tổng $10$ số hạng đầu $S_{10}$.', correct: '$115$', distractors: ['$130$', '$230$', '$100$'], explanation: '$S_{10} = \\dfrac{10[2(-2) + 9 \\cdot 3]}{2} = 5 \\cdot 23 = 115$.' },
+      { id: 58, topic: 'cap-so', question: 'Tìm $x$ để ba số $2x - 1;\\ x + 3;\\ 4x + 1$ theo thứ tự đó lập thành một cấp số cộng.', correct: '$x = \\dfrac{3}{2}$', distractors: ['$x = 3$', '$x = -3$', '$x = 2$'], explanation: '$2(x + 3) = (2x - 1) + (4x + 1) \\Leftrightarrow 2x + 6 = 6x \\Leftrightarrow x = \\dfrac{3}{2}$.' },
+      { id: 59, topic: 'cap-so', question: 'Cho cấp số cộng $(u_n)$ có $u_6 = 14$. Tính tổng $11$ số hạng đầu $S_{11}$.', correct: '$154$', distractors: ['$77$', '$140$', '$168$'], explanation: '$S_{11} = \\dfrac{11(u_1 + u_{11})}{2} = 11 u_6 = 11 \\cdot 14 = 154$.' },
+      { id: 60, topic: 'cap-so', question: 'Một rạp hát có hàng ghế đầu $12$ ghế, mỗi hàng sau nhiều hơn hàng trước $3$ ghế. Tổng số ghế của $8$ hàng đầu tiên là:', correct: '$180$ ghế', distractors: ['$168$ ghế', '$192$ ghế', '$144$ ghế'], explanation: '$u_8 = 12 + 7 \\cdot 3 = 33 \\Rightarrow S_8 = \\dfrac{8(12 + 33)}{2} = 180$ ghế.' },
+      { id: 61, topic: 'cap-so', question: 'Trồng $3003$ cây theo hình tam giác: hàng 1 có $1$ cây, hàng 2 có $2$ cây, ..., hàng sau hơn hàng trước $1$ cây. Hỏi có bao nhiêu hàng cây?', correct: '$77$ hàng', distractors: ['$76$ hàng', '$78$ hàng', '$75$ hàng'], explanation: '$S_n = \\dfrac{n(n+1)}{2} = 3003 \\Leftrightarrow n(n+1) = 6006 = 77 \\cdot 78 \\Rightarrow n = 77$.' },
+      { id: 62, topic: 'cap-so', question: 'Cho cấp số cộng $(u_n)$ có $u_1 = 4$ và $d = -3$. Số $-53$ là số hạng thứ bao nhiêu?', correct: 'Số hạng thứ $20$', distractors: ['Số hạng thứ $19$', 'Số hạng thứ $21$', 'Số hạng thứ $18$'], explanation: '$-53 = 4 + (n - 1)(-3) \\Leftrightarrow n - 1 = 19 \\Rightarrow n = 20$.' },
+      { id: 63, topic: 'cap-so', question: 'Cho cấp số nhân $(u_n)$ có $u_1 = -3$ và $q = -2$. Tính tổng $10$ số hạng đầu $S_{10}$.', correct: '$1023$', distractors: ['$-1023$', '$3069$', '$-3069$'], explanation: '$S_{10} = -3 \\cdot \\dfrac{1 - (-2)^{10}}{1 - (-2)} = -3 \\cdot \\dfrac{1 - 1024}{3} = 1023$.' },
+      { id: 64, topic: 'cap-so', question: 'Cho cấp số nhân $(u_n)$ có $u_2 = 6$ và $u_5 = 48$. Tìm $u_1$ và $q$.', correct: '$u_1 = 3,\\ q = 2$', distractors: ['$u_1 = 2,\\ q = 3$', '$u_1 = 3,\\ q = -2$', '$u_1 = 6,\\ q = 2$'], explanation: '$q^3 = \\dfrac{u_5}{u_2} = 8 \\Rightarrow q = 2 \\Rightarrow u_1 = \\dfrac{6}{2} = 3$.' },
+      { id: 65, topic: 'cap-so', question: 'Tìm $x > 0$ để ba số $x - 1;\\ x + 2;\\ x + 8$ theo thứ tự đó lập thành một cấp số nhân.', correct: '$x = 4$', distractors: ['$x = 3$', '$x = 5$', '$x = 2$'], explanation: '$(x + 2)^2 = (x - 1)(x + 8) \\Leftrightarrow x^2 + 4x + 4 = x^2 + 7x - 8 \\Leftrightarrow 3x = 12 \\Leftrightarrow x = 4$.' },
+      { id: 66, topic: 'cap-so', question: 'Cho cấp số nhân $(u_n)$ có $u_1 = 5$ và $q = 1$. Tổng $20$ số hạng đầu $S_{20}$ bằng:', correct: '$100$', distractors: ['$5^{20}$', '$5$', '$95$'], explanation: 'Khi $q = 1$, $S_{20} = 20 u_1 = 20 \\cdot 5 = 100$.' },
+      { id: 67, topic: 'cap-so', question: 'Một cấp số nhân có các số hạng đều dương, biết $u_1 = 2$ và $u_3 = 18$. Tính $u_5$.', correct: '$162$', distractors: ['$54$', '$486$', '$-162$'], explanation: '$q^2 = \\dfrac{18}{2} = 9 \\Rightarrow q = 3 \\Rightarrow u_5 = 2 \\cdot 3^4 = 162$.' },
+      { id: 68, topic: 'cap-so', question: 'Dân số một thành phố hiện tại là $A_0 = 2$ triệu người, tỉ lệ tăng dân số hằng năm là $r = 1,5\\%$. Công thức tính dân số $A_t$ sau $t$ năm là:', correct: '$A_t = 2(1 + 0,015)^t$ (triệu người)', distractors: ['$A_t = 2(1 + 1,5)^t$ (triệu người)', '$A_t = 2 + 0,015t$ (triệu người)', '$A_t = 2(1 - 0,015)^t$ (triệu người)'], explanation: 'Mô hình tăng trưởng cấp số nhân: $A_t = A_0\\left(1 + \\dfrac{r}{100}\\right)^t = 2(1 + 0,015)^t$.' },
+      { id: 69, topic: 'cap-so', question: 'Một chiếc máy mới giá $100$ triệu đồng. Sau mỗi năm giá trị giảm $10\\%$ so với năm trước. Sau $3$ năm, giá trị còn lại của máy là:', correct: '$72,9$ triệu đồng', distractors: ['$70$ triệu đồng', '$81$ triệu đồng', '$65,61$ triệu đồng'], explanation: '$A_3 = 100 \\cdot (1 - 0,1)^3 = 100 \\cdot 0,729 = 72,9$ triệu đồng.' },
+      { id: 70, topic: 'cap-so', question: 'Cho cấp số cộng $(u_n)$ có $u_4 + u_{12} = 40$. Giá trị của $u_8$ bằng:', correct: '$20$', distractors: ['$40$', '$10$', '$80$'], explanation: '$u_4 + u_{12} = 2u_8 = 40 \\Rightarrow u_8 = 20$.' },
+      { id: 71, topic: 'cap-so', question: 'Cho cấp số nhân $(u_n)$ có $u_4 = 12$ và $u_6 = 108$. Giá trị của $u_5^2$ bằng:', correct: '$1296$', distractors: ['$36$', '$60$', '$216$'], explanation: '$u_5^2 = u_4 \\cdot u_6 = 12 \\cdot 108 = 1296$.' },
+      { id: 72, topic: 'cap-so', question: 'Tính tổng $S = 1 + 2 + 4 + 8 + \\dots + 512$.', correct: '$1023$', distractors: ['$1024$', '$511$', '$2047$'], explanation: 'Tổng $10$ số hạng đầu của CSN có $u_1 = 1, q = 2$: $S_{10} = \\dfrac{2^{10} - 1}{2 - 1} = 1023$.' },
+      { id: 73, topic: 'cap-so', question: 'Cho cấp số cộng $(u_n)$ có $u_1 = 10$ và $S_5 = 70$. Tìm công sai $d$.', correct: '$d = 2$', distractors: ['$d = 4$', '$d = 3$', '$d = -2$'], explanation: '$S_5 = 5(10 + 2d) = 70 \\Leftrightarrow 10 + 2d = 14 \\Leftrightarrow d = 2$.' },
+      { id: 74, topic: 'cap-so', question: 'Một tế bào cứ sau $20$ phút lại phân chia làm đôi. Từ $1$ tế bào ban đầu, sau $2$ giờ sẽ có bao nhiêu tế bào?', correct: '$64$ tế bào', distractors: ['$32$ tế bào', '$128$ tế bào', '$12$ tế bào'], explanation: '$2$ giờ $= 6$ kì phân chia $\\Rightarrow 1 \\cdot 2^6 = 64$ tế bào.' },
+      { id: 75, topic: 'cap-so', question: 'Cho dãy số $(u_n)$ có $u_n = \\dfrac{2n - 1}{n + 1}$. Số hạng thứ $5$ của dãy số là:', correct: '$\\dfrac{3}{2}$', distractors: ['$\\dfrac{9}{5}$', '$\\dfrac{7}{5}$', '$\\dfrac{11}{7}$'], explanation: '$u_5 = \\dfrac{2 \\cdot 5 - 1}{5 + 1} = \\dfrac{9}{6} = \\dfrac{3}{2}$.' },
+      { id: 76, topic: 'cap-so', question: 'Trong các dãy số cho bởi số hạng tổng quát dưới đây, dãy số nào là cấp số cộng?', correct: '$u_n = 5 - 2n$', distractors: ['$u_n = n^2 + 2$', '$u_n = 2^n + 1$', '$u_n = \\dfrac{1}{n}$'], explanation: '$u_{n+1} - u_n = -2$ không đổi với mọi $n \\ge 1$.' },
+
+      // ==================== CHUYÊN ĐỀ 3: GIỚI HẠN DÃY SỐ (37 CÂU: ID 77 -> 113) ====================
+      { id: 77, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} \\dfrac{7n^2 + 5n + 1954}{n^2 + 1}$.', correct: '$7$', distractors: ['$0$', '$+\\infty$', '$1954$'], explanation: 'Chia tử và mẫu cho $n^2$: $\\lim \\dfrac{7 + 5/n + 1954/n^2}{1 + 1/n^2} = 7$.' },
+      { id: 78, topic: 'gioi-han', question: 'Cho $\\lim u_n = 3$ và $\\lim v_n = 5$. Tính $\\lim(u_n \\cdot v_n)$.', correct: '$15$', distractors: ['$8$', '$-2$', '$\\dfrac{3}{5}$'], explanation: '$\\lim(u_n v_n) = 3 \\cdot 5 = 15$.' },
+      { id: 79, topic: 'gioi-han', question: 'Tính giới hạn $\\lim \\dfrac{n^3 - 2n}{3n^2 + n - 2}$.', correct: '$+\\infty$', distractors: ['$-\\infty$', '$\\dfrac{1}{3}$', '$0$'], explanation: '$\\lim \\left(n \\cdot \\dfrac{1 - 2/n^2}{3 + 1/n - 2/n^2}\\right) = +\\infty$.' },
+      { id: 80, topic: 'gioi-han', question: 'Tính giới hạn $\\lim \\dfrac{-2 + 3n - 2n^3}{3n - 2}$.', correct: '$-\\infty$', distractors: ['$+\\infty$', '$-\\dfrac{2}{3}$', '$1$'], explanation: '$\\lim \\left(n^2 \\cdot \\dfrac{-2/n^2 + 3/n - 2}{3 - 2/n}\\right) = -\\infty$.' },
+      { id: 81, topic: 'gioi-han', question: 'Cho $\\lim u_n = -3$ và $\\lim v_n = 2$. Tính $\\lim(u_n - v_n)$.', correct: '$-5$', distractors: ['$-1$', '$5$', '$1$'], explanation: '$\\lim(u_n - v_n) = -3 - 2 = -5$.' },
+      { id: 82, topic: 'gioi-han', question: 'Tính giới hạn $I = \\lim \\dfrac{7n^2 - 2n^3 + 1}{3n^3 + 2n^2 + 1}$.', correct: '$-\\dfrac{2}{3}$', distractors: ['$\\dfrac{7}{3}$', '$\\dfrac{2}{3}$', '$0$'], explanation: 'Chia tử và mẫu cho $n^3$: $I = \\lim \\dfrac{7/n - 2 + 1/n^3}{3 + 2/n + 1/n^3} = -\\dfrac{2}{3}$.' },
+      { id: 83, topic: 'gioi-han', question: 'Một quả bóng thả rơi từ độ cao $12\\text{ m}$, mỗi lần chạm đất nảy lên độ cao bằng $\\dfrac{3}{4}$ độ cao lần trước. Tổng quãng đường bóng đi được đến khi dừng hẳn là:', correct: '$84\\text{ m}$', distractors: ['$48\\text{ m}$', '$72\\text{ m}$', '$96\\text{ m}$'], explanation: 'Tổng độ cao nảy lên $S = \\dfrac{9}{1 - 3/4} = 36\\text{ m}$. Tổng quãng đường: $12 + 2 \\cdot 36 = 84\\text{ m}$.' },
+      { id: 84, topic: 'gioi-han', question: 'Trong tam giác $OMN$ vuông cân tại $O$ có $OM = 5$, dựng vô hạn các hình vuông nội tiếp liên tiếp với cạnh hình vuông đầu bằng $\\dfrac{5}{2}$ và mỗi bước cạnh giảm một nửa. Tổng diện tích tất cả các hình vuông bằng:', correct: '$\\dfrac{25}{3} \\approx 8,33$', distractors: ['$\\dfrac{25}{4} = 6,25$', '$\\dfrac{50}{3} \\approx 16,67$', '$12,5$'], explanation: 'Tổng CSN lùi vô hạn có $u_1 = \\dfrac{25}{4}, q = \\dfrac{1}{4}$: $S = \\dfrac{25/4}{1 - 1/4} = \\dfrac{25}{3} \\approx 8,33$.' },
+      { id: 85, topic: 'gioi-han', question: 'Khẳng định nào sau đây <strong>đúng</strong> về giới hạn cơ bản của dãy số?', correct: '$\\lim_{n \\to +\\infty} q^n = 0$ nếu $|q| < 1$', distractors: ['$\\lim_{n \\to +\\infty} q^n = 0$ nếu $q < 1$', '$\\lim_{n \\to +\\infty} \\dfrac{1}{n^k} = 1$ ($k \\in \\mathbb{N}^*$)', '$\\lim_{n \\to +\\infty} q^n = +\\infty$ nếu $|q| > 1$'], explanation: '$\\lim_{n \\to +\\infty} q^n = 0$ khi $|q| < 1$.' },
+      { id: 86, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} \\left(3 + \\dfrac{2}{n} - \\dfrac{5}{n^2}\\right)$.', correct: '$3$', distractors: ['$0$', '$-5$', '$+\\infty$'], explanation: '$3 + 0 - 0 = 3$.' },
+      { id: 87, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} \\dfrac{4n - 3}{5n^2 - 1}$.', correct: '$0$', distractors: ['$\\dfrac{4}{5}$', '$+\\infty$', '$3$'], explanation: 'Bậc tử nhỏ hơn bậc mẫu nên giới hạn bằng $0$.' },
+      { id: 88, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} \\dfrac{3n^2 - 1}{2n^2 + n}$.', correct: '$\\dfrac{3}{2}$', distractors: ['$3$', '$0$', '$-1$'], explanation: 'Chia tử và mẫu cho $n^2$ được $\\dfrac{3}{2}$.' },
+      { id: 89, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} \\dfrac{(2n + 1)(n - 3)}{3n^2 + 5}$.', correct: '$\\dfrac{2}{3}$', distractors: ['$-1$', '$\\dfrac{1}{3}$', '$2$'], explanation: 'Hệ số bậc $n^2$ ở tử là $2$, ở mẫu là $3$ nên giới hạn bằng $\\dfrac{2}{3}$.' },
+      { id: 90, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} \\dfrac{(2n - 1)^3}{(n + 2)(3n^2 + 1)}$.', correct: '$\\dfrac{8}{3}$', distractors: ['$\\dfrac{2}{3}$', '$-\\dfrac{1}{2}$', '$8$'], explanation: 'Hệ số bậc $n^3$ ở tử là $2^3 = 8$, ở mẫu là $1 \\cdot 3 = 3$ nên giới hạn bằng $\\dfrac{8}{3}$.' },
+      { id: 91, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} \\dfrac{-3n^2 + n}{n + 1}$.', correct: '$-\\infty$', distractors: ['$+\\infty$', '$-3$', '$0$'], explanation: '$\\lim \\left(n \\cdot \\dfrac{-3 + 1/n}{1 + 1/n}\\right) = -\\infty$.' },
+      { id: 92, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} (2n^3 - 5n^2 + 7)$.', correct: '$+\\infty$', distractors: ['$-\\infty$', '$2$', '$7$'], explanation: '$\\lim n^3\\left(2 - \\dfrac{5}{n} + \\dfrac{7}{n^3}\\right) = +\\infty$.' },
+      { id: 93, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} (-n^4 + 4n^2 - 1)$.', correct: '$-\\infty$', distractors: ['$+\\infty$', '$-1$', '$0$'], explanation: '$\\lim n^4\\left(-1 + \\dfrac{4}{n^2} - \\dfrac{1}{n^4}\\right) = -\\infty$.' },
+      { id: 94, topic: 'gioi-han', question: 'Cho $\\lim u_n = 4$ và $\\lim v_n = +\\infty$. Tính $\\lim \\dfrac{u_n}{v_n}$.', correct: '$0$', distractors: ['$+\\infty$', '$-\\infty$', '$4$'], explanation: 'Giới hạn của thương $\\dfrac{u_n}{v_n}$ khi $u_n \\to a \\in \\mathbb{R}$ và $v_n \\to +\\infty$ bằng $0$.' },
+      { id: 95, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} \\left(\\sqrt{n^2 + 3n} - n\\right)$.', correct: '$\\dfrac{3}{2}$', distractors: ['$0$', '$+\\infty$', '$3$'], explanation: 'Nhân liên hợp: $\\lim \\dfrac{3n}{\\sqrt{n^2 + 3n} + n} = \\dfrac{3}{1 + 1} = \\dfrac{3}{2}$.' },
+      { id: 96, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} \\left(\\sqrt{4n^2 + 5n} - 2n\\right)$.', correct: '$\\dfrac{5}{4}$', distractors: ['$\\dfrac{5}{2}$', '$0$', '$5$'], explanation: 'Nhân liên hợp: $\\lim \\dfrac{5n}{\\sqrt{4n^2 + 5n} + 2n} = \\dfrac{5}{2 + 2} = \\dfrac{5}{4}$.' },
+      { id: 97, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} \\dfrac{\\sqrt{4n^2 + 1}}{n + 2}$.', correct: '$2$', distractors: ['$4$', '$1$', '$\\dfrac{1}{2}$'], explanation: 'Chia tử và mẫu cho $n > 0$: $\\lim \\dfrac{\\sqrt{4 + 1/n^2}}{1 + 2/n} = 2$.' },
+      { id: 98, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} \\left(\\sqrt{n^2 + 6n + 1} - \\sqrt{n^2 - 2n + 3}\\right)$.', correct: '$4$', distractors: ['$8$', '$2$', '$0$'], explanation: 'Nhân liên hợp: $\\lim \\dfrac{8n - 2}{\\sqrt{n^2+6n+1} + \\sqrt{n^2-2n+3}} = \\dfrac{8}{1 + 1} = 4$.' },
+      { id: 99, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} \\dfrac{3^n + 2^n}{2 \\cdot 3^n - 1}$.', correct: '$\\dfrac{1}{2}$', distractors: ['$1$', '$\\dfrac{3}{2}$', '$0$'], explanation: 'Chia tử và mẫu cho $3^n$: $\\lim \\dfrac{1 + (2/3)^n}{2 - (1/3)^n} = \\dfrac{1}{2}$.' },
+      { id: 100, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} \\dfrac{5^n - 3^{n+1}}{2 \\cdot 5^n + 4^n}$.', correct: '$\\dfrac{1}{2}$', distractors: ['$-\\dfrac{3}{2}$', '$\\dfrac{1}{3}$', '$0$'], explanation: 'Chia tử và mẫu cho $5^n$: $\\lim \\dfrac{1 - 3(3/5)^n}{2 + (4/5)^n} = \\dfrac{1}{2}$.' },
+      { id: 101, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} \\dfrac{2^{n+1} + 3 \\cdot 4^n}{4^{n+1} - 3^n}$.', correct: '$\\dfrac{3}{4}$', distractors: ['$3$', '$\\dfrac{1}{2}$', '$2$'], explanation: 'Chia tử và mẫu cho $4^n$: $\\lim \\dfrac{2(1/2)^n + 3}{4 - (3/4)^n} = \\dfrac{3}{4}$.' },
+      { id: 102, topic: 'gioi-han', question: 'Tính tổng cấp số nhân lùi vô hạn: $S = 1 + \\dfrac{1}{2} + \\dfrac{1}{4} + \\dfrac{1}{8} + \\cdots$', correct: '$2$', distractors: ['$1$', '$\\dfrac{3}{2}$', '$4$'], explanation: '$S = \\dfrac{u_1}{1 - q} = \\dfrac{1}{1 - 1/2} = 2$.' },
+      { id: 103, topic: 'gioi-han', question: 'Tính tổng cấp số nhân lùi vô hạn: $S = 1 - \\dfrac{1}{2} + \\dfrac{1}{4} - \\dfrac{1}{8} + \\cdots$', correct: '$\\dfrac{2}{3}$', distractors: ['$2$', '$\\dfrac{1}{2}$', '$\\dfrac{3}{2}$'], explanation: '$S = \\dfrac{1}{1 - (-1/2)} = \\dfrac{2}{3}$.' },
+      { id: 104, topic: 'gioi-han', question: 'Biểu diễn số thập phân vô hạn tuần hoàn $0,3333\\dots$ dưới dạng phân số tối giản.', correct: '$\\dfrac{1}{3}$', distractors: ['$\\dfrac{3}{10}$', '$\\dfrac{1}{9}$', '$\\dfrac{33}{100}$'], explanation: '$0,333\\dots = \\dfrac{3/10}{1 - 1/10} = \\dfrac{1}{3}$.' },
+      { id: 105, topic: 'gioi-han', question: 'Biểu diễn số thập phân vô hạn tuần hoàn $0,121212\\dots$ dưới dạng phân số tối giản.', correct: '$\\dfrac{4}{33}$', distractors: ['$\\dfrac{12}{100}$', '$\\dfrac{1}{8}$', '$\\dfrac{3}{25}$'], explanation: '$0,1212\\dots = \\dfrac{12/100}{1 - 1/100} = \\dfrac{12}{99} = \\dfrac{4}{33}$.' },
+      { id: 106, topic: 'gioi-han', question: 'Biểu diễn số thập phân vô hạn tuần hoàn $1,2222\\dots$ dưới dạng phân số tối giản.', correct: '$\\dfrac{11}{9}$', distractors: ['$\\dfrac{12}{10}$', '$\\dfrac{10}{9}$', '$\\dfrac{6}{5}$'], explanation: '$1 + \\dfrac{2/10}{1 - 1/10} = 1 + \\dfrac{2}{9} = \\dfrac{11}{9}$.' },
+      { id: 107, topic: 'gioi-han', question: 'Trong hình vuông đơn vị diện tích $1$, tô màu lần lượt các phần có diện tích $\\dfrac{1}{4}, \\dfrac{1}{16}, \\dfrac{1}{64}, \\dots$ Tổng diện tích được tô màu bằng:', correct: '$\\dfrac{1}{3}$', distractors: ['$\\dfrac{1}{2}$', '$\\dfrac{3}{4}$', '$\\dfrac{1}{4}$'], explanation: '$S = \\dfrac{1/4}{1 - 1/4} = \\dfrac{1}{3}$.' },
+      { id: 108, topic: 'gioi-han', question: 'Cho $u_n = \\dfrac{1}{1 \\cdot 2} + \\dfrac{1}{2 \\cdot 3} + \\dots + \\dfrac{1}{n(n + 1)}$. Tính $\\lim_{n \\to +\\infty} u_n$.', correct: '$1$', distractors: ['$0$', '$\\dfrac{1}{2}$', '$+\\infty$'], explanation: '$u_n = 1 - \\dfrac{1}{n+1} \\to 1$ khi $n \\to +\\infty$.' },
+      { id: 109, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} \\dfrac{1 + 2 + 3 + \\dots + n}{n^2 + 3}$.', correct: '$\\dfrac{1}{2}$', distractors: ['$1$', '$0$', '$\\dfrac{1}{3}$'], explanation: '$\\lim \\dfrac{n(n+1)}{2(n^2 + 3)} = \\dfrac{1}{2}$.' },
+      { id: 110, topic: 'gioi-han', question: 'Cho $\\lim u_n = 9$ ($u_n \\ge 0$). Tính $\\lim \\left(\\sqrt{u_n} + 2\\right)$.', correct: '$5$', distractors: ['$11$', '$3$', '$\\sqrt{11}$'], explanation: '$\\sqrt{9} + 2 = 3 + 2 = 5$.' },
+      { id: 111, topic: 'gioi-han', question: 'Tính giới hạn $\\lim_{n \\to +\\infty} \\dfrac{\\cos n}{n + 1}$.', correct: '$0$', distractors: ['$1$', '$-1$', 'Không tồn tại giới hạn'], explanation: 'Vì $|\\cos n| \\le 1$ nên $\\left|\\dfrac{\\cos n}{n+1}\\right| \\le \\dfrac{1}{n+1} \\to 0$.' },
+      { id: 112, topic: 'gioi-han', question: 'Tính tổng cấp số nhân lùi vô hạn $S = 4 + \\dfrac{4}{3} + \\dfrac{4}{9} + \\dfrac{4}{27} + \\cdots$', correct: '$6$', distractors: ['$12$', '$\\dfrac{16}{3}$', '$8$'], explanation: '$S = \\dfrac{4}{1 - 1/3} = 6$.' },
+      { id: 113, topic: 'gioi-han', question: 'Cho cấp số nhân lùi vô hạn có $u_1 = 3$ và tổng $S = \\dfrac{9}{2}$. Tìm công bội $q$.', correct: '$q = \\dfrac{1}{3}$', distractors: ['$q = \\dfrac{2}{3}$', '$q = -\\dfrac{1}{3}$', '$q = \\dfrac{1}{2}$'], explanation: '$\\dfrac{3}{1 - q} = \\dfrac{9}{2} \\Leftrightarrow 1 - q = \\dfrac{2}{3} \\Leftrightarrow q = \\dfrac{1}{3}$.' },
+
+      // ==================== CHUYÊN ĐỀ 4: HÌNH HỌC KHÔNG GIAN (37 CÂU: ID 114 -> 150) ====================
+      { id: 114, topic: 'hinh-hoc', question: 'Ba mặt phẳng $(P), (Q), (R)$ đôi một cắt nhau theo ba giao tuyến phân biệt $d_1, d_2, d_3$. Biết $d_1$ cắt $d_2$ tại $I$. Vị trí tương đối của $d_1, d_2, d_3$ là:', correct: 'Ba đường thẳng đồng quy tại $I$', distractors: ['Ba đường thẳng đôi một song song', '$d_3$ chéo nhau với $d_1$', 'Ba đường thẳng trùng nhau'], explanation: 'Theo định lí về ba đường giao tuyến, vì $d_1 \\cap d_2 = \\{I\\}$ nên $d_1, d_2, d_3$ đồng quy tại $I$.' },
+      { id: 115, topic: 'hinh-hoc', question: 'Trong các mệnh đề sau, mệnh đề nào <strong>sai</strong>?', correct: 'Qua ba điểm phân biệt xác định duy nhất một mặt phẳng', distractors: ['Qua hai điểm phân biệt xác định duy nhất một đường thẳng', 'Hai mặt phẳng phân biệt có điểm chung thì cắt nhau theo một đường thẳng', 'Tồn tại bốn điểm không cùng thuộc một mặt phẳng'], explanation: 'Ba điểm phân biệt phải <strong>không thẳng hàng</strong> mới xác định duy nhất một mặt phẳng.' },
+      { id: 116, topic: 'hinh-hoc', question: 'Cho hình chóp $S.ABCD$. Gọi $A\', B\'$ lần lượt là trung điểm của $SA, SB$. Đường thẳng $A\'B\'$ song song với mặt phẳng nào?', correct: '$(ABCD)$', distractors: ['$(SAD)$', '$(SBC)$', '$(SAC)$'], explanation: '$A\'B\'$ là đường trung bình của $\\triangle SAB \\Rightarrow A\'B\' \\parallel AB \\subset (ABCD) \\Rightarrow A\'B\' \\parallel (ABCD)$.' },
+      { id: 117, topic: 'hinh-hoc', question: 'Cho hình hộp $ABCD.A\'B\'C\'D\'$. Mặt phẳng $(BC\'D)$ song song với mặt phẳng nào sau đây?', correct: '$(AB\'D\')$', distractors: ['$(A\'C\'D)$', '$(BDA\')$', '$(ACD\')$'], explanation: '$BC\' \\parallel AD\'$ và $DC\' \\parallel AB\'$ nên $(BC\'D) \\parallel (AB\'D\')$.' },
+      { id: 118, topic: 'hinh-hoc', question: 'Mệnh đề nào sau đây <strong>sai</strong>?', correct: 'Hai mặt phẳng cùng song song với một mặt phẳng thứ ba thì song song với nhau', distractors: ['Hai mặt phẳng phân biệt cùng song song với mặt phẳng thứ ba thì song song với nhau', 'Nếu một đường thẳng cắt một trong hai mặt phẳng song song thì cũng cắt mặt phẳng còn lại', 'Qua một điểm nằm ngoài một mặt phẳng có duy nhất một mặt phẳng song song với mặt phẳng đó'], explanation: 'Thiếu điều kiện hai mặt phẳng đó phải <strong>phân biệt</strong> (vì chúng có thể trùng nhau).' },
+      { id: 119, topic: 'hinh-hoc', question: 'Cho lăng trụ tam giác $ABC.A\'B\'C\'$. Gọi $I, J, K$ là trọng tâm các tam giác $ABC$, $ACC\'$, $AB\'C\'$. Mặt phẳng $(IJK)$ song song với mặt phẳng nào?', correct: '$(BB\'C\'C)$', distractors: ['$(ABB\'A\')$', '$(ABC)$', '$(ACC\'A\')$'], explanation: 'Gọi $X, Y, Z$ là trung điểm $BC, CC\', B\'C\'$, ta có $IJ \\parallel XY, IK \\parallel XZ \\Rightarrow (IJK) \\parallel (BB\'C\'C)$.' },
+      { id: 120, topic: 'hinh-hoc', question: 'Cho tứ diện $ABCD$. Trên $AB, CD, BC, AD$ lấy $M, N, Q, P$ sao cho $MP$ cắt $NQ$ tại $I$. Ba điểm nào thẳng hàng?', correct: '$I,\\ B,\\ D$', distractors: ['$I,\\ A,\\ C$', '$I,\\ M,\\ N$', '$I,\\ A,\\ B$'], explanation: '$I = MP \\cap NQ \\in (ABD) \\cap (BCD) = BD \\Rightarrow I, B, D$ thẳng hàng.' },
+      { id: 121, topic: 'hinh-hoc', question: 'Cho hình hộp $ABCD.A\'B\'C\'D\'$. Gọi $G_1, G_2$ lần lượt là trọng tâm $\\triangle A\'BD$ và $\\triangle CB\'D\'$. Tỉ số $\\dfrac{G_1G_2}{AC\'}$ bằng:', correct: '$\\dfrac{1}{3}$', distractors: ['$\\dfrac{2}{3}$', '$\\dfrac{1}{2}$', '$\\dfrac{1}{4}$'], explanation: '$G_1, G_2$ chia đường chéo $AC\'$ thành ba đoạn bằng nhau nên $\\dfrac{G_1G_2}{AC\'} = \\dfrac{1}{3}$.' },
+      { id: 122, topic: 'hinh-hoc', question: 'Cho hình chóp $S.ABCD$ đáy hình bình hành tâm $O$. Trên $SB, SD$ lấy $M, N$ sao cho $\\dfrac{SM}{SB} = \\dfrac{SN}{SD} = \\dfrac{2}{3}$. Mặt phẳng $(\\alpha)$ qua $O$ song song $(AMN)$ cắt $SC$ tại $J$. Tính $\\dfrac{SJ}{SC}$.', correct: '$\\dfrac{3}{4}$', distractors: ['$\\dfrac{2}{3}$', '$\\dfrac{1}{2}$', '$\\dfrac{3}{5}$'], explanation: 'Áp dụng định lí Thalès và Menelaus trong $\\triangle SCT$ suy ra $\\dfrac{SJ}{JC} = 3 \\Rightarrow \\dfrac{SJ}{SC} = \\dfrac{3}{4}$.' },
+      { id: 123, topic: 'hinh-hoc', question: 'Cho lăng trụ $ABC.A\'B\'C\'$. Gọi $I, J$ là trung điểm $BC, CC\'$. Mặt phẳng $(A\'IJ)$ cắt $AB$ tại $K$. Tính $\\dfrac{KB}{AB}$.', correct: '$\\dfrac{1}{3}$', distractors: ['$\\dfrac{1}{2}$', '$\\dfrac{2}{3}$', '$\\dfrac{1}{4}$'], explanation: 'Kéo dài $IJ$ cắt $BB\'$ tại $H$, ta có $\\dfrac{KB}{KA} = \\dfrac{BH}{AA\'} = \\dfrac{1}{2} \\Rightarrow \\dfrac{KB}{AB} = \\dfrac{1}{3}$.' },
+      { id: 124, topic: 'hinh-hoc', question: 'Cho tứ diện đều $ABCD$ cạnh $3$. Gọi $I, J$ là trung điểm $AC, BC$; $K \\in BD$ với $BK = 2KD$. Diện tích thiết diện tạo bởi $(IJK)$ gần nhất với giá trị nào?', correct: '$\\dfrac{5\\sqrt{51}}{16} \\approx 2,23$', distractors: ['$\\dfrac{3\\sqrt{15}}{8} \\approx 1,45$', '$\\dfrac{5\\sqrt{3}}{4} \\approx 2,17$', '$2,50$'], explanation: 'Thiết diện là hình thang cân đáy $\\dfrac{3}{2}$ và $1$, chiều cao $\\dfrac{\\sqrt{51}}{4}$, diện tích $S = \\dfrac{5\\sqrt{51}}{16} \\approx 2,23$.' },
+      { id: 125, topic: 'hinh-hoc', question: 'Cách nào sau đây <strong>không</strong> xác định duy nhất một mặt phẳng?', correct: 'Ba điểm phân biệt bất kì', distractors: ['Một đường thẳng và một điểm nằm ngoài đường thẳng đó', 'Hai đường thẳng cắt nhau', 'Hai đường thẳng song song'], explanation: 'Ba điểm phân biệt phải không thẳng hàng mới xác định duy nhất một mặt phẳng.' },
+      { id: 126, topic: 'hinh-hoc', question: 'Hình tứ diện $SABC$ có bao nhiêu đỉnh, bao nhiêu cạnh và bao nhiêu mặt?', correct: '$4$ đỉnh, $6$ cạnh, $4$ mặt', distractors: ['$4$ đỉnh, $4$ cạnh, $4$ mặt', '$5$ đỉnh, $8$ cạnh, $5$ mặt', '$6$ đỉnh, $12$ cạnh, $8$ mặt'], explanation: 'Hình tứ diện có $4$ đỉnh, $6$ cạnh và $4$ mặt tam giác.' },
+      { id: 127, topic: 'hinh-hoc', question: 'Trong tứ diện $SABC$, vị trí tương đối của hai đường thẳng $SA$ và $BC$ là:', correct: 'Chéo nhau', distractors: ['Cắt nhau', 'Song song', 'Trùng nhau'], explanation: '$SA$ và $BC$ không đồng phẳng nên chúng chéo nhau.' },
+      { id: 128, topic: 'hinh-hoc', question: 'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$ là:', correct: 'Đường thẳng $d$ đi qua $S$ và song song với $AB, CD$', distractors: ['Đường thẳng $SO$ với $O$ là tâm đáy', 'Đường thẳng $SC$', 'Đường thẳng đi qua $S$ và song song với $AD, BC$'], explanation: 'Hai mặt phẳng có điểm chung $S$ và chứa hai đường song song $AB, CD$.' },
+      { id: 129, topic: 'hinh-hoc', question: 'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang ($AB \\parallel CD, AB > CD$). Gọi $I = AD \\cap BC$. Giao tuyến của $(SAD)$ và $(SBC)$ là:', correct: 'Đường thẳng $SI$', distractors: ['Đường thẳng qua $S$ song song với $AB$', 'Đường thẳng $SO$', 'Đường thẳng $SC$'], explanation: 'Hai mặt phẳng có hai điểm chung phân biệt là $S$ và $I$ nên giao tuyến là $SI$.' },
+      { id: 130, topic: 'hinh-hoc', question: 'Khẳng định nào sau đây <strong>đúng</strong> về hai đường thẳng phân biệt trong không gian?', correct: 'Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau', distractors: ['Hai đường thẳng không có điểm chung thì song song với nhau', 'Hai đường thẳng cùng vuông góc với đường thẳng thứ ba thì song song với nhau', 'Hai đường thẳng không cắt nhau thì chéo nhau'], explanation: 'Tính chất bắc cầu của quan hệ song song giữa các đường thẳng phân biệt.' },
+      { id: 131, topic: 'hinh-hoc', question: 'Điều kiện nào sau đây đủ để kết luận đường thẳng $a$ song song với mặt phẳng $(P)$?', correct: '$a \\not\\subset (P)$ và tồn tại đường thẳng $b \\subset (P)$ sao cho $a \\parallel b$', distractors: ['Tồn tại đường thẳng $b \\subset (P)$ sao cho $a \\parallel b$', '$a$ song song với hai đường thẳng nằm trong $(P)$', '$a \\not\\subset (P)$ và $a$ cắt một đường thẳng nằm trong $(P)$'], explanation: 'Dấu hiệu nhận biết đường thẳng song song với mặt phẳng trong SGK Toán 11.' },
+      { id: 132, topic: 'hinh-hoc', question: 'Cho $a \\parallel (P)$ và mặt phẳng $(Q)$ chứa $a$ cắt $(P)$ theo giao tuyến $b$. Vị trí tương đối của $a$ và $b$ là:', correct: '$a \\parallel b$', distractors: ['$a$ cắt $b$', '$a$ và $b$ chéo nhau', '$a \\equiv b$'], explanation: 'Nếu $a \\parallel (P)$, $a \\subset (Q)$ và $(P) \\cap (Q) = b$ thì $a \\parallel b$.' },
+      { id: 133, topic: 'hinh-hoc', question: 'Cho hai đường thẳng $a$ và $b$ chéo nhau. Có bao nhiêu mặt phẳng chứa đường thẳng $a$ và song song với đường thẳng $b$?', correct: '$1$', distractors: ['$0$', '$2$', 'Vô số'], explanation: 'Có duy nhất $1$ mặt phẳng chứa $a$ và song song với $b$.' },
+      { id: 134, topic: 'hinh-hoc', question: 'Cho tứ diện $ABCD$. Gọi $G_1, G_2$ lần lượt là trọng tâm của $\\triangle ABC$ và $\\triangle ACD$. Đường thẳng $G_1G_2$ song song với mặt phẳng nào?', correct: '$(BCD)$', distractors: ['$(ABC)$', '$(ACD)$', '$(ABD)$'], explanation: '$G_1G_2 \\parallel MN$ (với $M, N$ là trung điểm $BC, CD$) nên $G_1G_2 \\parallel (BCD)$.' },
+      { id: 135, topic: 'hinh-hoc', question: 'Cho hình lăng trụ tam giác $MNP.M\'N\'P\'$. Gọi $I, J$ lần lượt là trung điểm của $MN, M\'N\'$. Khẳng định nào <strong>đúng</strong>?', correct: 'Tứ giác $IPP\'J$ là hình bình hành', distractors: ['$MP\' \\parallel IJ$', '$PP\' \\parallel (IP\'J)$', 'Hai mặt đáy $(MNP)$ và $(M\'N\'P\')$ cắt nhau'], explanation: '$IJ \\parallel PP\'$ và $IJ = PP\'$ nên $IPP\'J$ là hình bình hành.' },
+      { id: 136, topic: 'hinh-hoc', question: 'Cho hình chóp $S.ABCD$ có $M, N, P$ lần lượt là trung điểm của $SB, BC, SD$. Giao tuyến của $(MNP)$ và $(ABCD)$ là:', correct: 'Đường thẳng đi qua $N$ và song song với $BD$', distractors: ['Đường thẳng $AC$', 'Đường thẳng đi qua $N$ và song song với $AC$', 'Đường thẳng $BD$'], explanation: '$MP \\parallel BD \\Rightarrow MP \\parallel (ABCD)$, giao tuyến qua điểm chung $N$ và song song $BD$.' },
+      { id: 137, topic: 'hinh-hoc', question: 'Cho hai mặt phẳng song song $(P)$ và $(Q)$. Mặt phẳng $(R)$ cắt $(P)$ theo giao tuyến $a$ và cắt $(Q)$ theo giao tuyến $b$. Khẳng định nào <strong>đúng</strong>?', correct: '$a \\parallel b$', distractors: ['$a$ và $b$ cắt nhau', '$a$ và $b$ chéo nhau', '$a$ vuông góc với $b$'], explanation: 'Mặt phẳng thứ ba cắt hai mặt phẳng song song theo hai giao tuyến song song.' },
+      { id: 138, topic: 'hinh-hoc', question: 'Ba mặt phẳng $(P), (Q), (R)$ đôi một song song cắt hai cát tuyến tại $A, B, C$ và $A\', B\', C\'$. Biết $AB = 3,\\ BC = 5,\\ A\'B\' = 6$. Tính $B\'C\'$.', correct: '$10$', distractors: ['$8$', '$9$', '$12$'], explanation: 'Định lí Thalès: $\\dfrac{AB}{BC} = \\dfrac{A\'B\'}{B\'C\'} \\Leftrightarrow \\dfrac{3}{5} = \\dfrac{6}{B\'C\'} \\Rightarrow B\'C\' = 10$.' },
+      { id: 139, topic: 'hinh-hoc', question: 'Ba mặt phẳng $(P), (Q), (R)$ đôi một song song cắt hai cát tuyến tại $A, B, C$ và $A\', B\', C\'$. Biết $\\dfrac{AB}{AC} = \\dfrac{2}{5}$ và $A\'C\' = 15$. Độ dài $A\'B\'$ bằng:', correct: '$6$', distractors: ['$9$', '$5$', '$10$'], explanation: '$\\dfrac{A\'B\'}{A\'C\'} = \\dfrac{AB}{AC} = \\dfrac{2}{5} \\Rightarrow A\'B\' = \\dfrac{2}{5} \\cdot 15 = 6$.' },
+      { id: 140, topic: 'hinh-hoc', question: 'Khẳng định nào sau đây <strong>sai</strong> về hình hộp $ABCD.A\'B\'C\'D\'$?', correct: 'Các mặt bên của hình hộp luôn là hình chữ nhật', distractors: ['Sáu mặt của hình hộp đều là hình bình hành', 'Các mặt đối diện của hình hộp song song và bằng nhau', 'Bốn đường chéo của hình hộp đồng quy tại trung điểm của mỗi đường'], explanation: 'Hình hộp nói chung có các mặt bên là hình bình hành.' },
+      { id: 141, topic: 'hinh-hoc', question: 'Cho hình chóp $S.ABCD$. Trên $AB, SA, SD$ lấy $E, F, K$ sao cho $\\dfrac{AE}{AB} = \\dfrac{AF}{AS} = \\dfrac{DK}{DS} = \\dfrac{1}{3}$. Mặt phẳng $(EFK)$ song song với mặt phẳng nào?', correct: '$(SBC)$', distractors: ['$(SAD)$', '$(ABCD)$', '$(SCD)$'], explanation: '$EF \\parallel BS$ và $FK \\parallel AD \\parallel BC \\Rightarrow (EFK) \\parallel (SBC)$.' },
+      { id: 142, topic: 'hinh-hoc', question: 'Tính chất nào sau đây <strong>không</strong> được bảo toàn qua phép chiếu song song?', correct: 'Độ dài đoạn thẳng và số đo góc', distractors: ['Tính thẳng hàng và thứ tự ba điểm (khi ảnh không co thành điểm)', 'Tỉ số độ dài hai đoạn thẳng song song', 'Trung điểm của đoạn thẳng (khi ảnh không co thành điểm)'], explanation: 'Phép chiếu song song không bảo toàn độ dài và số đo góc.' },
+      { id: 143, topic: 'hinh-hoc', question: 'Hình biểu diễn của một đường tròn qua phép chiếu song song (khi mặt phẳng chứa đường tròn không song song phương chiếu) là:', correct: 'Hình elip (có thể là đường tròn)', distractors: ['Hình bình hành', 'Đoạn thẳng', 'Hình thang'], explanation: 'Đường tròn có hình chiếu song song là elip (hoặc đường tròn).' },
+      { id: 144, topic: 'hinh-hoc', question: 'Hình biểu diễn của một hình vuông hoặc hình chữ nhật trong không gian (trường hợp không suy biến) là:', correct: 'Hình bình hành', distractors: ['Bắt buộc phải là hình vuông', 'Hình thang', 'Hình ngũ giác'], explanation: 'Hình bình hành biểu diễn hình vuông, hình chữ nhật, hình thoi.' },
+      { id: 145, topic: 'hinh-hoc', question: 'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Mặt phẳng $(\\alpha) \\parallel (ABCD)$ cắt $SA, SB, SC, SD$ tại $M, N, P, Q$. Thiết diện $MNPQ$ là hình gì?', correct: 'Hình bình hành', distractors: ['Hình thang không có cặp cạnh đối nào bằng nhau', 'Hình tam giác', 'Hình ngũ giác'], explanation: '$MN \\parallel PQ \\parallel AB$ và $NP \\parallel QM \\parallel BC$ nên $MNPQ$ là hình bình hành.' },
+      { id: 146, topic: 'hinh-hoc', question: 'Cho hình chóp $S.ABCD$ đáy hình vuông cạnh $a$. Mặt phẳng $(\\alpha) \\parallel (ABCD)$ cắt $SA$ tại $M$ sao cho $\\dfrac{SM}{SA} = \\dfrac{1}{3}$. Diện tích thiết diện bằng:', correct: '$\\dfrac{a^2}{9}$', distractors: ['$\\dfrac{a^2}{3}$', '$\\dfrac{2a^2}{3}$', '$\\dfrac{4a^2}{9}$'], explanation: 'Thiết diện là hình vuông đồng dạng đáy theo tỉ số $k = \\dfrac{1}{3} \\Rightarrow S = k^2 a^2 = \\dfrac{a^2}{9}$.' },
+      { id: 147, topic: 'hinh-hoc', question: 'Cho tứ diện đều $ABCD$ cạnh bằng $6$. Gọi $M, N, P$ là trung điểm $AB, AC, AD$. Diện tích thiết diện tạo bởi $(MNP)$ bằng:', correct: '$\\dfrac{9\\sqrt{3}}{4}$', distractors: ['$9\\sqrt{3}$', '$\\dfrac{9\\sqrt{3}}{2}$', '$\\dfrac{27\\sqrt{3}}{4}$'], explanation: 'Thiết diện là tam giác đều cạnh $3 \\Rightarrow S = \\dfrac{3^2\\sqrt{3}}{4} = \\dfrac{9\\sqrt{3}}{4}$.' },
+      { id: 148, topic: 'hinh-hoc', question: 'Cho hình chóp $S.ABCD$ đáy hình bình hành, $M$ là trung điểm $SC$. Giao điểm $I$ của $AM$ với $(SBD)$ thỏa mãn tỉ số $\\dfrac{IA}{IM}$ bằng:', correct: '$2$', distractors: ['$1$', '$\\dfrac{1}{2}$', '$3$'], explanation: '$I$ là trọng tâm $\\triangle SAC \\Rightarrow \\dfrac{IA}{IM} = 2$.' },
+      { id: 149, topic: 'hinh-hoc', question: 'Hình lăng trụ tam giác $ABC.A\'B\'C\'$ có bao nhiêu mặt bên?', correct: '$3$ mặt bên', distractors: ['$4$ mặt bên', '$5$ mặt bên', '$6$ mặt bên'], explanation: 'Lăng trụ tam giác có $2$ đáy và $3$ mặt bên là hình bình hành.' },
+      { id: 150, topic: 'hinh-hoc', question: 'Cho hai mặt phẳng $(P)$ và $(Q)$ song song với nhau, đường thẳng $a \\subset (P)$. Khẳng định nào <strong>đúng</strong>?', correct: '$a \\parallel (Q)$', distractors: ['$a$ cắt $(Q)$', '$a \\subset (Q)$', '$a$ vuông góc với $(Q)$'], explanation: 'Nếu $(P) \\parallel (Q)$ và $a \\subset (P)$ thì $a \\parallel (Q)$.' }
+    ];
+
+    // STATE & LOCALSTORAGE
+    const STATS_KEY = 'toan11_hk1_stats_v3';
+    const COMPLETED_KEY = 'toan11_hk1_completed_v3';
+
+    let state = {
+      view: 'home',
+      mode: 'practice',
+      topicId: null,
+      questionLimit: null,
+      questions: [],
+      currentIndex: 0,
+      userAnswers: {},
+      timerEnabled: true,
+      elapsedSeconds: 0,
+      timerInterval: null,
+      lastResultSummary: null,
+      topicCountSelections: {
+        'luong-giac': 15,
+        'cap-so': 15,
+        'gioi-han': 15,
+        'hinh-hoc': 15
+      }
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function getTopicInfo(topicId) {
+      if (topicId === 'tong-hop') {
+        return { id: 'tong-hop', title: 'Đề Tổng Hợp Toán 11 HKI', subtitle: 'Trộn ngẫu nhiên 4 chuyên đề' };
+      }
+      return TOPICS.find(t => t.id === topicId) || TOPICS[0];
+    }
+
+    function renderMath(el = document.body) {
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Đã sao chép!');
+      } catch (e) {
+        showToast('Không thể tự động sao chép.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Completed IDs tracking
+    function loadCompletedIds() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(COMPLETED_KEY));
+        return Array.isArray(arr) ? new Set(arr.map(Number)) : new Set();
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveCompletedIds(setIds) {
+      localStorage.setItem(COMPLETED_KEY, JSON.stringify([...setIds]));
+    }
+
+    function markQuestionCompleted(id) {
+      const setIds = loadCompletedIds();
+      if (!setIds.has(id)) {
+        setIds.add(id);
+        saveCompletedIds(setIds);
+      }
+    }
+
+    function resetTopicProgress(topicId) {
+      const setIds = loadCompletedIds();
+      QUESTION_BANK.filter(q => q.topic === topicId).forEach(q => setIds.delete(q.id));
+      saveCompletedIds(setIds);
+      renderHomeTopics();
+      showToast('Đã đặt lại tiến độ của chuyên đề này!');
+    }
+
+    function resetAllProgress() {
+      localStorage.removeItem(COMPLETED_KEY);
+      renderHomeTopics();
+      showToast('Đã đặt lại toàn bộ lịch sử 150 câu hỏi!');
+    }
+
+    function loadStats() {
+      try {
+        return JSON.parse(localStorage.getItem(STATS_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveTopicStat(topicId, score10) {
+      const stats = loadStats();
+      if (!stats[topicId]) stats[topicId] = { attempts: 0, bestScore: 0 };
+      stats[topicId].attempts += 1;
+      if (score10 > stats[topicId].bestScore) stats[topicId].bestScore = score10;
+      localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+    }
+
+    // Home UI
+    function setMode(mode) {
+      state.mode = mode;
+      document.getElementById('mode-btn-practice').classList.toggle('active', mode === 'practice');
+      document.getElementById('mode-btn-exam').classList.toggle('active', mode === 'exam');
+      document.getElementById('mode-desc').textContent = mode === 'practice'
+        ? 'Xem ngay đáp án đúng/sai và lời giải chi tiết sau mỗi câu.'
+        : 'Làm hết toàn bộ đề rồi bấm Nộp bài để chấm điểm thang 10.';
+    }
+
+    function setTopicQuestionCount(topicId, count) {
+      state.topicCountSelections[topicId] = count;
+      renderHomeTopics();
+    }
+
+    function renderHomeTopics() {
+      const grid = document.getElementById('topics-grid');
+      const stats = loadStats();
+      const completedSet = loadCompletedIds();
+
+      const totalDone = QUESTION_BANK.filter(q => completedSet.has(q.id)).length;
+      const totalBank = QUESTION_BANK.length;
+      const globalPct = Math.round((totalDone / totalBank) * 100);
+      document.getElementById('global-completed-text').textContent = `Đã làm ${totalDone}/${totalBank} câu (${globalPct}%)`;
+      document.getElementById('global-progress-bar').style.width = `${globalPct}%`;
+
+      grid.innerHTML = TOPICS.map(topic => {
+        const topicQs = QUESTION_BANK.filter(q => q.topic === topic.id);
+        const count = topicQs.length;
+        const doneCount = topicQs.filter(q => completedSet.has(q.id)).length;
+        const remaining = count - doneCount;
+        const pct = Math.round((doneCount / count) * 100);
+        const st = stats[topic.id];
+        const selectedCount = state.topicCountSelections[topic.id] || 15;
+        const countOptions = [10, 15, 20, 30, count];
+
+        return `
+          <div class="topic-card ${topic.theme}">
+            <div>
+              <div class="topic-top">
+                <div class="topic-icon">${topic.icon}</div>
+                <div class="topic-badges">
+                  <span class="${remaining > 0 ? 'badge-fresh' : 'badge-done'}">
+                    ${remaining > 0 ? `Còn ${remaining} câu mới` : 'Đã làm hết!'}
+                  </span>
+                  <span class="badge-total">${count} câu</span>
+                </div>
+              </div>
+
+              <h3 class="topic-title">${topic.title}</h3>
+              <p class="topic-sub">${topic.subtitle}</p>
+
+              <div class="mini-progress-row">
+                <span>Đã hoàn thành: <strong>${doneCount}/${count} câu</strong></span>
+                ${doneCount > 0 ? `<button type="button" class="link-danger" onclick="resetTopicProgress('${topic.id}')">Đặt lại</button>` : `<span>0%</span>`}
+              </div>
+              <div class="mini-track">
+                <div class="mini-fill" style="width:${pct}%"></div>
+              </div>
+
+              <div class="count-label">Chọn số câu muốn luyện:</div>
+              <div class="count-chips">
+                ${countOptions.map(opt => `
+                  <button type="button" class="chip-btn ${selectedCount === opt ? 'selected' : ''}" onclick="setTopicQuestionCount('${topic.id}', ${opt})">
+                    ${opt === count ? `Tất cả (${count})` : `${opt} câu`}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="topic-footer">
+              <div class="topic-stats-line">
+                <span>${st ? `Số lượt thi: <strong>${st.attempts}</strong>` : 'Sẵn sàng luyện tập'}</span>
+                <span>${st ? `Điểm cao nhất: <strong style="color:var(--emerald-dark)">${st.bestScore.toString().replace('.', ',')}/10</strong>` : ''}</span>
+              </div>
+              <div class="topic-btn-row">
+                <button type="button" class="btn-start" onclick="startQuiz('${topic.id}', ${selectedCount})">
+                  Bắt đầu (${selectedCount} câu)
+                </button>
+                <button type="button" class="btn-share-icon" title="Chia sẻ chuyên đề này" onclick="shareTopic('${topic.id}', ${selectedCount})">
+                  🔗
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const mixedStat = stats['tong-hop'];
+      document.getElementById('mixed-stats').innerHTML = mixedStat
+        ? `Thành tích của bạn: Đã luyện <strong>${mixedStat.attempts} lượt</strong> • Điểm cao nhất: <strong style="color:#fde68a">${mixedStat.bestScore.toString().replace('.', ',')}/10</strong>`
+        : `Còn <strong>${totalBank - totalDone} câu mới</strong> trong toàn ngân hàng đang chờ bạn chinh phục!`;
+    }
+
+    // Quiz Engine
+    function buildShuffledQuestions(rawList) {
+      return shuffleArray(rawList).map(q => {
+        const opts = shuffleArray([
+          { text: q.correct, isCorrect: true },
+          ...q.distractors.map(d => ({ text: d, isCorrect: false }))
+        ]);
+        return {
+          ...q,
+          options: opts.map(o => o.text),
+          correctIndex: opts.findIndex(o => o.isCorrect)
+        };
+      });
+    }
+
+    function selectNonDuplicateQuestions(pool, limit) {
+      const completedSet = loadCompletedIds();
+      const unseen = pool.filter(q => !completedSet.has(q.id));
+      const seen = pool.filter(q => completedSet.has(q.id));
+      const target = limit && limit < pool.length ? limit : pool.length;
+
+      if (unseen.length >= target) {
+        return { chosen: shuffleArray(unseen).slice(0, target), unseenCount: target, allExhausted: false };
+      }
+      const needFromSeen = target - unseen.length;
+      return {
+        chosen: [...shuffleArray(unseen), ...shuffleArray(seen).slice(0, needFromSeen)],
+        unseenCount: unseen.length,
+        allExhausted: unseen.length === 0
+      };
+    }
+
+    function startQuiz(topicId, limit = null, customPool = null, exactIds = null) {
+      state.topicId = topicId;
+      state.questionLimit = limit;
+      state.timerEnabled = document.getElementById('timer-toggle').checked;
+
+      let prepared = [];
+      let badgeText = 'Ưu tiên câu mới';
+
+      if (exactIds && exactIds.length > 0) {
+        const mapById = new Map(QUESTION_BANK.map(q => [q.id, q]));
+        prepared = buildShuffledQuestions(exactIds.map(id => mapById.get(id)).filter(Boolean));
+        badgeText = 'Đề chia sẻ từ bạn bè';
+      } else if (customPool) {
+        prepared = buildShuffledQuestions(customPool);
+        badgeText = 'Ôn lại câu sai';
+      } else {
+        const pool = topicId === 'tong-hop' ? [...QUESTION_BANK] : QUESTION_BANK.filter(q => q.topic === topicId);
+        const { chosen, unseenCount, allExhausted } = selectNonDuplicateQuestions(pool, limit);
+        prepared = buildShuffledQuestions(chosen);
+        if (allExhausted) {
+          badgeText = 'Ôn tập lại (Đã hết câu mới)';
+          showToast('Bạn đã hoàn thành hết câu mới trong mục này, đang ôn tập lại!');
+        } else if (unseenCount < prepared.length) {
+          badgeText = `${unseenCount} câu mới + ôn tập`;
+        } else {
+          badgeText = `100% câu mới (${prepared.length} câu)`;
+        }
+      }
+
+      state.questions = prepared;
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.elapsedSeconds = 0;
+
+      updateUrlHash(topicId, state.mode, state.questions.map(q => q.id));
+      switchView('quiz');
+
+      const info = getTopicInfo(topicId);
+      document.getElementById('quiz-topic-badge').textContent = info.title;
+      document.getElementById('quiz-mode-badge').textContent = state.mode === 'practice' ? 'Chế độ: Luyện tập' : 'Chế độ: Thi thử';
+      document.getElementById('quiz-fresh-badge').textContent = badgeText;
+      document.getElementById('total-q-num').textContent = state.questions.length;
+      document.getElementById('total-q-num-2').textContent = state.questions.length;
+
+      const timerBox = document.getElementById('timer-box');
+      timerBox.classList.toggle('hidden', !state.timerEnabled);
+      document.getElementById('timer-display').textContent = '00:00';
+
+      document.getElementById('legend-answered').classList.toggle('hidden', state.mode === 'practice');
+      document.getElementById('legend-correct').classList.toggle('hidden', state.mode === 'exam');
+      document.getElementById('legend-wrong').classList.toggle('hidden', state.mode === 'exam');
+
+      startTimer();
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function reshuffleCurrentQuiz() {
+      startQuiz(state.topicId, state.questionLimit);
+      showToast('Đã tạo lượt mới ưu tiên câu chưa làm & xáo trộn đáp án!');
+    }
+
+    function retryWrongQuestions() {
+      if (!state.lastResultSummary || !state.lastResultSummary.wrongRawQuestions.length) return;
+      const wrongPool = state.lastResultSummary.wrongRawQuestions;
+      startQuiz(state.topicId, wrongPool.length, wrongPool);
+      showToast(`Đang ôn lại ${wrongPool.length} câu làm sai!`);
+    }
+
+    function switchView(viewName) {
+      state.view = viewName;
+      document.getElementById('view-home').classList.toggle('hidden', viewName !== 'home');
+      document.getElementById('view-quiz').classList.toggle('hidden', viewName !== 'quiz');
+      document.getElementById('view-result').classList.toggle('hidden', viewName !== 'result');
+      document.getElementById('header-home-btn').classList.toggle('hidden', viewName === 'home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      stopTimer();
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      renderHomeTopics();
+      switchView('home');
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (!state.timerEnabled) return;
+      state.timerInterval = setInterval(() => {
+        state.elapsedSeconds += 1;
+        document.getElementById('timer-display').textContent = formatTime(state.elapsedSeconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const selectedIdx = state.userAnswers[q.id];
+      const isAnswered = selectedIdx !== undefined;
+
+      document.getElementById('current-q-num').textContent = state.currentIndex + 1;
+      document.getElementById('answered-count').textContent = answeredCount;
+      document.getElementById('progress-bar').style.width = `${Math.round(((state.currentIndex + 1) / total) * 100)}%`;
+
+      document.getElementById('question-tag').textContent = `Câu ${state.currentIndex + 1} / ${total}`;
+      document.getElementById('question-bank-id').textContent = `Mã #${q.id}`;
+      document.getElementById('question-subtopic').textContent = getTopicInfo(q.topic).title;
+      document.getElementById('question-text').innerHTML = q.question;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = q.options.map((optText, idx) => {
+        let cls = 'option-btn';
+        let statusHtml = '';
+
+        if (state.mode === 'practice' && isAnswered) {
+          if (idx === q.correctIndex) {
+            cls += ' correct';
+            statusHtml = '<span class="opt-status ok">✓ Đúng</span>';
+          } else if (idx === selectedIdx) {
+            cls += ' wrong';
+            statusHtml = '<span class="opt-status no">✕ Sai</span>';
+          } else {
+            cls += ' dimmed';
+          }
+        } else if (state.mode === 'exam' && idx === selectedIdx) {
+          cls += ' selected-exam';
+        }
+
+        const disabledAttr = (state.mode === 'practice' && isAnswered) ? 'disabled' : '';
+        return `
+          <button type="button" class="${cls}" ${disabledAttr} onclick="selectOption(${idx})">
+            <span class="opt-letter">${letters[idx]}</span>
+            <span class="opt-content">${optText}</span>
+            ${statusHtml}
+          </button>
+        `;
+      }).join('');
+
+      const expBox = document.getElementById('explanation-box');
+      if (state.mode === 'practice' && isAnswered) {
+        const isCorrect = selectedIdx === q.correctIndex;
+        expBox.classList.remove('hidden', 'is-correct', 'is-wrong');
+        expBox.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+        document.getElementById('explanation-header').innerHTML = isCorrect
+          ? '🎉 Chính xác! Câu hỏi này đã được lưu vào danh sách đã hoàn thành.'
+          : `💡 Chưa chính xác! Đáp án đúng là <strong>${letters[q.correctIndex]}</strong>.`;
+        document.getElementById('explanation-text').innerHTML = q.explanation;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      document.getElementById('prev-btn').disabled = state.currentIndex === 0;
+      document.getElementById('next-btn-label').textContent = state.currentIndex === total - 1
+        ? 'Hoàn thành & Nộp bài ✓'
+        : 'Câu tiếp theo →';
+
+      renderMath(document.getElementById('view-quiz'));
+    }
+
+    function selectOption(optionIndex) {
+      const q = state.questions[state.currentIndex];
+      if (state.mode === 'practice' && state.userAnswers[q.id] !== undefined) return;
+      state.userAnswers[q.id] = optionIndex;
+      if (state.mode === 'practice' && optionIndex === q.correctIndex) {
+        markQuestionCompleted(q.id);
+      }
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderCurrentQuestion();
+        renderPalette();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex += 1;
+        renderCurrentQuestion();
+        renderPalette();
+      } else {
+        submitQuiz();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      state.currentIndex = idx;
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function renderPalette() {
+      const palette = document.getElementById('question-palette');
+      palette.innerHTML = state.questions.map((q, idx) => {
+        const ans = state.userAnswers[q.id];
+        let cls = 'pal-btn';
+        if (ans !== undefined) {
+          if (state.mode === 'practice') {
+            cls += ans === q.correctIndex ? ' pal-correct' : ' pal-wrong';
+          } else {
+            cls += ' answered';
+          }
+        }
+        if (idx === state.currentIndex) cls += ' current';
+        return `<button type="button" class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    // Submit & Results
+    function submitQuiz() {
+      stopTimer();
+      const total = state.questions.length;
+      let correctCount = 0;
+      const wrongRawQuestions = [];
+      const completedSet = loadCompletedIds();
+
+      state.questions.forEach(q => {
+        if (state.userAnswers[q.id] === q.correctIndex) {
+          correctCount += 1;
+          completedSet.add(q.id);
+        } else {
+          const orig = QUESTION_BANK.find(item => item.id === q.id);
+          if (orig) wrongRawQuestions.push(orig);
+        }
+      });
+
+      saveCompletedIds(completedSet);
+
+      const wrongCount = total - correctCount;
+      const score10 = Number(((correctCount / total) * 10).toFixed(2));
+      const timeStr = state.timerEnabled ? formatTime(state.elapsedSeconds) : 'Không giới hạn';
+      const topicInfo = getTopicInfo(state.topicId);
+
+      saveTopicStat(state.topicId, score10);
+
+      state.lastResultSummary = {
+        topicTitle: topicInfo.title,
+        correctCount,
+        wrongCount,
+        total,
+        score10,
+        timeStr,
+        wrongRawQuestions,
+        questionIds: state.questions.map(q => q.id)
+      };
+
+      document.getElementById('result-topic-name').textContent = topicInfo.title;
+      document.getElementById('result-score-10').textContent = score10.toString().replace('.', ',');
+      document.getElementById('result-correct-count').textContent = `${correctCount}/${total}`;
+      document.getElementById('result-wrong-count').textContent = `${wrongCount}/${total}`;
+      document.getElementById('result-time').textContent = timeStr;
+
+      const titleEl = document.getElementById('result-title');
+      if (score10 >= 9) titleEl.textContent = 'Xuất sắc! Bạn nắm cực vững kiến thức!';
+      else if (score10 >= 7) titleEl.textContent = 'Làm tốt lắm! Tiếp tục phát huy nhé!';
+      else if (score10 >= 5) titleEl.textContent = 'Đạt yêu cầu! Xem lại các câu sai để bứt phá.';
+      else titleEl.textContent = 'Cố lên! Hãy xem lời giải chi tiết và luyện lại nhé.';
+
+      const retryBtn = document.getElementById('retry-wrong-btn');
+      if (wrongRawQuestions.length > 0) {
+        retryBtn.classList.remove('hidden');
+        document.getElementById('wrong-btn-count').textContent = wrongRawQuestions.length;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      switchView('result');
+      filterReview('all');
+    }
+
+    function filterReview(type) {
+      ['all', 'wrong', 'correct'].forEach(t => {
+        document.getElementById(`filter-${t}`).classList.toggle('active', t === type);
+      });
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const reviewList = document.getElementById('review-list');
+
+      const html = state.questions.map((q, idx) => {
+        const userAns = state.userAnswers[q.id];
+        const isCorrect = userAns === q.correctIndex;
+        if (type === 'wrong' && isCorrect) return '';
+        if (type === 'correct' && !isCorrect) return '';
+
+        const statusBadge = isCorrect
+          ? '<span class="badge-fresh">✓ Đúng</span>'
+          : userAns === undefined
+            ? '<span class="badge-total">Chưa trả lời</span>'
+            : '<span class="badge-done" style="background:var(--rose-light);color:var(--rose-dark);border-color:#fca5a5;">✕ Sai</span>';
+
+        const optsHtml = q.options.map((opt, oIdx) => {
+          let cls = 'rev-opt';
+          let tag = '';
+          if (oIdx === q.correctIndex) {
+            cls += ' rev-correct';
+            tag = '<span style="margin-left:auto;font-size:11.5px;">✓ Đúng</span>';
+          } else if (oIdx === userAns && !isCorrect) {
+            cls += ' rev-wrong';
+            tag = '<span style="margin-left:auto;font-size:11.5px;">Bạn chọn</span>';
+          }
+          return `<div class="${cls}"><strong>${letters[oIdx]}.</strong><span style="flex:1">${opt}</span>${tag}</div>`;
+        }).join('');
+
+        return `
+          <div class="review-item ${isCorrect ? '' : 'is-wrong'}">
+            <div class="q-header">
+              <div class="q-tag-group">
+                <span class="q-number-badge">Câu ${idx + 1}</span>
+                <span class="q-id-badge">Mã #${q.id}</span>
+              </div>
+              ${statusBadge}
+            </div>
+            <div style="font-size:15.5px;font-weight:700;color:var(--text);">${q.question}</div>
+            <div class="review-opts-grid">${optsHtml}</div>
+            <div class="rev-exp"><strong>Lời giải chi tiết:</strong> ${q.explanation}</div>
+          </div>
+        `;
+      }).join('');
+
+      reviewList.innerHTML = html || '<div class="card" style="text-align:center;color:var(--text-subtle);">Không có câu hỏi nào trong mục lọc này.</div>';
+      renderMath(reviewList);
+    }
+
+    // URL Hash Sharing
+    function updateUrlHash(topicId, mode, ids = null) {
+      let hash = `#topic=${encodeURIComponent(topicId)}&mode=${encodeURIComponent(mode)}`;
+      if (ids && ids.length > 0 && ids.length <= 60) {
+        hash += `&ids=${ids.join(',')}`;
+      }
+      history.replaceState(null, '', hash);
+    }
+
+    function getShareUrl(topicId, mode, count = null, exactIds = null) {
+      const base = window.location.href.split('#')[0];
+      if (!topicId) return base;
+      const parts = [`topic=${encodeURIComponent(topicId)}`, `mode=${encodeURIComponent(mode || state.mode)}`];
+      if (exactIds && exactIds.length > 0 && exactIds.length <= 60) {
+        parts.push(`ids=${exactIds.join(',')}`);
+      } else if (count) {
+        parts.push(`count=${count}`);
+      }
+      return `${base}#${parts.join('&')}`;
+    }
+
+    function shareTopic(topicId, count = null) {
+      const info = getTopicInfo(topicId);
+      const url = getShareUrl(topicId, state.mode, count);
+      copyTextToClipboard(
+        `Cùng luyện trắc nghiệm Toán 11 HKI (${info.title}) với mình nhé! Ngân hàng 150 câu có trộn ngẫu nhiên và lời giải chi tiết:\n${url}`,
+        'Đã sao chép link chia sẻ bộ đề!'
+      );
+    }
+
+    function shareCurrentContext() {
+      if (state.view === 'home') {
+        copyTextToClipboard(
+          `Mời bạn vào luyện tập ngân hàng 150 câu trắc nghiệm Toán 11 Học kì I (chia đều 4 chuyên đề, chống trùng câu đã làm & có lời giải chi tiết):\n${getShareUrl(null)}`,
+          'Đã sao chép link trang chủ!'
+        );
+      } else {
+        const info = getTopicInfo(state.topicId);
+        const ids = state.questions.map(q => q.id);
+        const url = getShareUrl(state.topicId, state.mode, state.questions.length, ids);
+        copyTextToClipboard(
+          `Thử sức cùng bộ đề Toán 11 HKI (${info.title} - ${state.questions.length} câu) với mình nhé:\n${url}`,
+          'Đã sao chép link bộ đề đang làm!'
+        );
+      }
+    }
+
+    function copyChallengeResult() {
+      if (!state.lastResultSummary) return;
+      const r = state.lastResultSummary;
+      const url = getShareUrl(state.topicId, 'exam', r.total, r.questionIds);
+      copyTextToClipboard(
+        `🏆 THÁCH ĐẤU TOÁN 11 HKI 🏆\n` +
+        `📚 Nội dung: ${r.topicTitle}\n` +
+        `🎯 Điểm số: ${r.score10.toString().replace('.', ',')}/10 (Đúng ${r.correctCount}/${r.total} câu)\n` +
+        `⏱ Thời gian: ${r.timeStr}\n` +
+        `👉 Bạn làm được mấy điểm? Bấm vào link để làm đúng đề này nhé:\n${url}`,
+        'Đã sao chép kết quả thách đấu!'
+      );
+    }
+
+    function handleInitialHash() {
+      const hash = window.location.hash.replace(/^#/, '');
+      if (!hash) return false;
+      const params = new URLSearchParams(hash);
+      const topicParam = params.get('topic');
+      const modeParam = params.get('mode');
+      const countParam = parseInt(params.get('count'), 10);
+      const idsParam = params.get('ids');
+
+      if (modeParam === 'practice' || modeParam === 'exam') setMode(modeParam);
+
+      if (idsParam) {
+        const ids = idsParam.split(',').map(s => parseInt(s.trim(), 10)).filter(n => !isNaN(n));
+        if (ids.length > 0) {
+          startQuiz(topicParam || 'tong-hop', ids.length, null, ids);
+          return true;
+        }
+      }
+
+      if (topicParam && ['luong-giac', 'cap-so', 'gioi-han', 'hinh-hoc', 'tong-hop'].includes(topicParam)) {
+        const limit = !isNaN(countParam) && countParam > 0 ? countParam : (topicParam === 'tong-hop' ? 25 : 15);
+        startQuiz(topicParam, limit);
+        return true;
+      }
+      return false;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHomeTopics();
+      if (!handleInitialHash()) switchView('home');
+      setTimeout(() => renderMath(document.body), 120);
+    });
+
+    window.addEventListener('load', () => renderMath(document.body));
+  </script>
+</body>
+</html>
