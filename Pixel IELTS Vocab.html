@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel IELTS Vocab</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3a2e4f;--sky:#bfe9ff;--paper:#fff8e7;--pink:#ff9fbd;--yellow:#ffd166;--green:#7bd389;--blue:#7cc6ff;--purple:#c1a9ff;--red:#ff7a7a}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;min-height:100vh;background:var(--sky);color:var(--ink);font-family:'VT323',ui-monospace,monospace;font-size:22px;line-height:1.25;padding-bottom:40px}
+h1,h2,h3,p{margin:0}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- decor: clouds + grass -->
+<style>
+.cloud{position:fixed;z-index:-1;width:16px;height:16px;background:#fff;box-shadow:16px 0 #fff,32px 0 #fff,48px 0 #fff,-16px 16px #fff,0 16px #fff,16px 16px #fff,32px 16px #fff,48px 16px #fff,64px 16px #fff,16px -16px #fff,32px -16px #fff;animation:drift 60s steps(60) infinite alternate}
+.c1{top:110px;left:6%}.c2{top:260px;left:70%;animation-duration:80s;transform:scale(.8)}.c3{top:470px;left:30%;animation-duration:100s;transform:scale(.6)}
+@keyframes drift{to{margin-left:90px}}
+.grass{position:fixed;z-index:-1;left:0;right:0;bottom:0;height:26px;background:#5fb86f;border-top:8px solid #7bd389}
+</style>
+<div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="grass"></div>
+
+<!-- top bar -->
+<style>
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0}
+.logo{display:flex;align-items:center;gap:12px;cursor:pointer;background:none;border:0;padding:0}
+.logo span{font-family:'Press Start 2P',monospace;font-size:14px;line-height:1.5;text-align:left}
+.logo small{display:block;font-family:'VT323',monospace;font-size:20px;opacity:.7}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:var(--paper);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:2px 12px;white-space:nowrap}
+.spr{image-rendering:pixelated;shape-rendering:crispEdges;display:block}
+</style>
+<div class="wrap">
+<header class="top">
+  <button class="logo" id="logo" aria-label="Trang chủ"><span id="logoSpr"></span><span>PIXEL<br>IELTS<small>Flashcard từ vựng</small></span></button>
+  <div class="chips">
+    <div class="chip" id="cStreak">🔥 0 ngày</div>
+    <div class="chip" id="cXp">⭐ 0 XP</div>
+    <div class="chip" id="cLv">Lv 1</div>
+  </div>
+</header>
+
+<!-- shared pixel UI -->
+<style>
+.pxbtn{background:var(--yellow);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:6px 16px;transition:transform .08s steps(2)}
+.pxbtn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.pxbtn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.pxbtn:focus-visible,.dk:focus-visible,.fc:focus-visible{outline:4px dashed var(--ink);outline-offset:3px}
+.pxbtn.green{background:var(--green)}.pxbtn.red{background:var(--red)}.pxbtn.blue{background:var(--blue)}.pxbtn.pink{background:var(--pink)}.pxbtn.paper{background:var(--paper)}
+.panel{background:var(--paper);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:16px}
+.meter{height:24px;background:#fff;border:4px solid var(--ink)}
+.meter i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--green) 0 12px,transparent 12px 16px);transition:width .3s steps(6)}
+kbd{font-family:'Press Start 2P',monospace;font-size:9px;border:2px solid var(--ink);padding:2px 4px;background:#fff;margin-left:6px;vertical-align:middle}
+</style>
+
+<main>
+<!-- HOME -->
+<style>
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.hero .mas{flex:0 0 auto;animation:bob 1s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.hero .txt{flex:1 1 280px;min-width:0}
+.bubble{background:#fff;border:4px solid var(--ink);padding:8px 12px;margin-bottom:12px;font-size:24px}
+.goal{display:flex;justify-content:space-between;margin-bottom:4px}
+.hero .meter{margin-bottom:12px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 20px}
+.tab{background:var(--paper)}
+.tab[aria-pressed=true]{background:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.dk{background:var(--paper);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px;display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;transition:transform .1s steps(2)}
+.dk:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.dk .hd{display:flex;gap:10px;align-items:center}
+.dk .ic{font-size:30px;width:52px;height:52px;display:grid;place-items:center;border:4px solid var(--ink)}
+.dk h3{font-size:26px;line-height:1}
+.dk .sk{font-family:'Press Start 2P',monospace;font-size:8px;opacity:.7}
+.dk .ds{opacity:.8;min-height:2.5em}
+.dk .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dk .meter{height:18px}
+.dk .btns{display:flex;gap:8px}
+.dk .pxbtn{padding:0 12px;font-size:20px}
+.sec{font-family:'Press Start 2P',monospace;font-size:12px;margin:0 0 14px}
+.foot{text-align:center;margin:36px 0 10px;opacity:.85}
+.foot button{background:none;border:0;text-decoration:underline;opacity:.8}
+</style>
+<section id="home">
+  <div class="panel hero">
+    <div class="mas" id="heroSpr"></div>
+    <div class="txt">
+      <div class="bubble" id="bubble">Meo! Hôm nay học vài từ nhé?</div>
+      <div class="goal"><span>Mục tiêu hôm nay</span><span id="goalTxt">0/10 từ</span></div>
+      <div class="meter"><i id="goalBar"></i></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="pxbtn green" id="daily">▶ Daily 10 từ</button>
+        <span id="totalTxt" style="align-self:center"></span>
+      </div>
+    </div>
+  </div>
+  <h2 class="sec">CHỌN BỘ THẺ</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+  <p class="foot">Tiến độ lưu ngay trên trình duyệt này · <button id="reset">Xóa tiến độ</button></p>
+</section>
+
+<!-- STUDY -->
+<style>
+.sbar{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.sbar .ttl{flex:1;font-size:28px;min-width:120px}
+.stagewrap{max-width:640px;margin:20px auto 0}
+.fc{position:relative;min-height:330px;background:#fff;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:44px 20px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;cursor:pointer;animation:pop .2s steps(3)}
+.fc.flipped{background:#fff3c4}
+@keyframes pop{from{transform:scale(.94)}}
+.fc-tag{position:absolute;top:10px;left:12px;font-size:20px;opacity:.75}
+.fw{font-size:44px;line-height:1.05;word-break:break-word}
+.fp{font-family:'Press Start 2P',monospace;font-size:10px;background:var(--purple);border:3px solid var(--ink);padding:4px 8px}
+.fv{font-size:38px;line-height:1.05}
+.fs{background:var(--blue);border:3px solid var(--ink);padding:2px 10px}
+.fe{font-size:24px;opacity:.85;max-width:46ch}
+.say{background:var(--blue);border:3px solid var(--ink);padding:0 12px;box-shadow:3px 3px 0 var(--ink)}
+.tip{text-align:center;opacity:.7;margin-top:14px}
+.acts{display:flex;gap:14px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.acts .pxbtn{padding:8px 18px}
+.opts{display:grid;gap:12px;margin-top:20px}
+.opt{text-align:left;background:var(--paper)}
+.opt b{font-family:'Press Start 2P',monospace;font-size:10px;margin-right:8px}
+.opt.ok{background:var(--green)}.opt.no{background:var(--red)}
+.fb{margin-top:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.done{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 16px}
+.done h2{font-family:'Press Start 2P',monospace;font-size:16px;line-height:1.5}
+.stars{font-size:34px;letter-spacing:6px}
+</style>
+<section id="study" hidden>
+  <div class="sbar">
+    <button class="pxbtn paper" id="back">← Về</button>
+    <div class="ttl" id="sTitle"></div>
+    <div class="chip" id="sCount"></div>
+  </div>
+  <div class="meter"><i id="sBar"></i></div>
+  <div class="stagewrap" id="stage"></div>
+</section>
+</main>
+</div>
+
+<script>
+/* ---------- DATA: word|pos|nghĩa|ví dụ|đồng nghĩa ---------- */
+const SK={
+  writing:{n:'Writing',i:'✏️',c:'var(--pink)'},
+  reading:{n:'Reading',i:'📖',c:'var(--blue)'},
+  listening:{n:'Listening',i:'🎧',c:'var(--purple)'},
+  speaking:{n:'Speaking',i:'🗣️',c:'var(--yellow)'},
+  topic:{n:'Topic',i:'🌍',c:'var(--green)'}
+};
+const DECKS=[
+{id:'w-colloc',sk:'writing',icon:'🔗',name:'Collocations',desc:'Cụm từ đi cặp, ăn điểm Lexical Resource',raw:`
+play a crucial role|phr|đóng vai trò quan trọng|Education plays a crucial role in reducing poverty.|play a key / vital role
+raise awareness|phr|nâng cao nhận thức|Campaigns help raise awareness of climate change.
+pose a threat|phr|gây ra mối đe dọa|Plastic waste poses a threat to marine life.|present a danger
+take measures|phr|thực hiện các biện pháp|Governments should take measures to cut emissions.|take steps / action
+bear in mind|phr|ghi nhớ, cân nhắc|We must bear in mind the long-term costs.
+give rise to|phr|dẫn đến, gây ra|Rapid urbanisation gives rise to traffic congestion.|lead to / result in
+gain access to|phr|tiếp cận được|Rural students struggle to gain access to quality education.
+widen the gap|phr|nới rộng khoảng cách|Automation may widen the gap between rich and poor.
+make a contribution to|phr|đóng góp vào|Volunteers make a valuable contribution to society.
+face a challenge|phr|đối mặt với thách thức|Cities face a serious challenge in providing housing.
+place emphasis on|phr|nhấn mạnh, đặt trọng tâm vào|Schools should place more emphasis on practical skills.
+reach a consensus|phr|đạt được sự đồng thuận|Experts have yet to reach a consensus on the issue.
+strike a balance|phr|tìm điểm cân bằng|It is vital to strike a balance between growth and nature.
+shed light on|phr|làm sáng tỏ|New research sheds light on the causes of obesity.
+come to the conclusion|phr|đi đến kết luận|I have come to the conclusion that the benefits outweigh the drawbacks.`},
+{id:'w-link',sk:'writing',icon:'🧩',name:'Linking Words',desc:'Từ nối để bài viết mạch lạc (Coherence)',raw:`
+moreover|adv|hơn nữa|Moreover, public transport reduces pollution.|furthermore
+in addition|phr|thêm vào đó|In addition, it saves time.|besides
+nevertheless|adv|tuy nhiên, dù vậy|Nevertheless, many people still prefer cars.|nonetheless
+consequently|adv|do đó, vì vậy|Consequently, demand for housing has risen.|therefore
+as a result|phr|kết quả là|As a result, many shops closed.
+whereas|conj|trong khi (đối lập)|Cities are crowded, whereas villages are quiet.|while
+in contrast|phr|ngược lại|In contrast, rural areas lack services.|on the other hand
+admittedly|adv|phải thừa nhận rằng|Admittedly, cars are convenient, but they pollute.
+for instance|phr|ví dụ như|For instance, Norway invests heavily in EVs.|for example
+in particular|phr|đặc biệt là|Young people, in particular, rely on phones.
+despite|prep|mặc dù (+ N/V-ing)|Despite the cost, many students study abroad.|in spite of
+overall|adv|nhìn chung|Overall, the benefits outweigh the drawbacks.|in conclusion`},
+{id:'w-trend',sk:'writing',icon:'📈',name:'Task 1: Trends',desc:'Mô tả biểu đồ: tăng, giảm, dao động',raw:`
+fluctuate|v|dao động|The figure fluctuated between 20% and 30%.
+surge|v|tăng vọt|Sales surged in 2015.|soar / rocket
+plummet|v|giảm mạnh|Prices plummeted after the crisis.|plunge / slump
+level off|phr v|chững lại, đi ngang|The rate levelled off at 40%.|plateau / remain stable
+peak at|phr v|đạt đỉnh ở mức|Unemployment peaked at 9% in 2010.
+decline steadily|phr|giảm đều đặn|The number declined steadily over the decade.
+account for|phr v|chiếm (tỷ lệ)|Rent accounts for 30% of spending.|make up / constitute
+double|v|tăng gấp đôi|The population doubled in ten years.
+dip|v|giảm nhẹ|Exports dipped slightly in 2012.
+rebound|v|phục hồi, bật lại|Sales rebounded in the final quarter.|recover
+marginal|adj|không đáng kể|There was a marginal increase of 1%.|slight
+the vast majority|phr|đại đa số|The vast majority of users were under 30.
+proportion|n|tỷ lệ|The proportion of women rose to 45%.|percentage / share
+overtake|v|vượt qua|Tea consumption overtook coffee in 2010.|surpass`},
+{id:'w-arg',sk:'writing',icon:'💬',name:'Opinion & Argument',desc:'Từ/cụm để nêu quan điểm, lập luận Task 2',raw:`
+it is widely believed that|phr|người ta tin rộng rãi rằng|It is widely believed that exams cause stress.
+a growing number of|phr|ngày càng nhiều|A growing number of people work remotely.
+proponents|n|người ủng hộ|Proponents argue that tax cuts boost growth.|supporters
+advocate|v|ủng hộ, chủ trương|Many experts advocate a four-day week.|champion
+controversial|adj|gây tranh cãi|Zoos are a controversial issue.
+detrimental|adj|có hại|Smoking is detrimental to health.|harmful
+outweigh|v|lớn hơn, vượt trội hơn|The benefits outweigh the drawbacks.
+in the long run|phr|về lâu dài|Recycling saves money in the long run.
+undeniable|adj|không thể phủ nhận|It is undeniable that technology helps learning.
+mitigate|v|giảm nhẹ|Trees mitigate the effects of pollution.|alleviate
+exacerbate|v|làm trầm trọng thêm|Social media may exacerbate loneliness.|worsen
+a double-edged sword|idiom|con dao hai lưỡi|Technology is a double-edged sword.`},
+
+{id:'r-awl',sk:'reading',icon:'🎓',name:'Academic Words',desc:'Từ học thuật xuất hiện dày đặc trong Reading',raw:`
+analyse|v|phân tích|Researchers analysed the data.|examine
+assess|v|đánh giá|The study assessed the impact of diet.|evaluate
+concept|n|khái niệm|The concept of time varies by culture.|notion / idea
+derive|v|bắt nguồn từ|The word derives from Latin.|originate
+evident|adj|rõ ràng|It is evident that demand is rising.|obvious
+imply|v|ngụ ý|The results imply a link between the two.|suggest
+significant|adj|đáng kể, quan trọng|There was a significant improvement.|considerable
+approach|n|cách tiếp cận|A new approach to teaching.|method
+consistent|adj|nhất quán|The findings are consistent with earlier work.
+establish|v|thiết lập, chứng minh|The team established a clear link.
+factor|n|yếu tố|Climate is a key factor.|element
+indicate|v|chỉ ra|Figures indicate a decline.|show
+interpret|v|diễn giải|Scientists interpret the results differently.
+hypothesis|n|giả thuyết|The hypothesis was later disproved.|theory
+phenomenon|n|hiện tượng|A rare natural phenomenon.`},
+{id:'r-para',sk:'reading',icon:'🔄',name:'Paraphrase Pairs',desc:'Từ đồng nghĩa hay gặp để dò đáp án Reading',raw:`
+important|adj|quan trọng||crucial / vital / essential
+increase|v|tăng||rise / grow / climb
+decrease|v|giảm||decline / drop / fall
+show|v|cho thấy||demonstrate / illustrate / indicate
+help|v|giúp đỡ||assist / facilitate / support
+problem|n|vấn đề||issue / challenge / obstacle
+people|n|mọi người||individuals / the public / residents
+use|v|sử dụng||utilise / employ / make use of
+start|v|bắt đầu||commence / initiate / launch
+get|v|đạt được||obtain / acquire / gain
+cause|v|gây ra||lead to / result in / trigger
+many|det|nhiều||numerous / a great deal of / a range of
+change|v|thay đổi||alter / modify / transform
+look at|phr v|xem xét||examine / investigate / explore`},
+{id:'r-sci',sk:'reading',icon:'🔬',name:'Science & Nature',desc:'Chủ đề khoa học, sinh học hay ra trong bài đọc',raw:`
+ecosystem|n|hệ sinh thái
+biodiversity|n|đa dạng sinh học
+species|n|loài|Many species are at risk of extinction.
+extinction|n|sự tuyệt chủng
+habitat|n|môi trường sống|Forests are the habitat of many animals.
+fossil|n|hóa thạch
+organism|n|sinh vật
+evolve|v|tiến hóa|Birds evolved from dinosaurs.
+adapt|v|thích nghi|Animals adapt to cold climates.
+predator|n|động vật săn mồi|prey: con mồi
+migrate|v|di cư|Whales migrate thousands of kilometres.
+hibernate|v|ngủ đông`},
+{id:'r-hist',sk:'reading',icon:'🏺',name:'History & Archaeology',desc:'Khảo cổ, lịch sử, nền văn minh',raw:`
+excavate|v|khai quật|Archaeologists excavated the site.
+artefact|n|hiện vật|Tools and other artefacts were found.
+ancient|adj|cổ đại
+civilisation|n|nền văn minh
+ruins|n|tàn tích
+dynasty|n|triều đại
+settlement|n|khu định cư
+ritual|n|nghi lễ
+inscription|n|chữ khắc
+trade route|n|tuyến thương mại
+empire|n|đế chế
+descendant|n|hậu duệ`},
+
+{id:'l-acc',sk:'listening',icon:'🏠',name:'Accommodation',desc:'Thuê nhà, ký túc xá (Part 1)',raw:`
+tenant|n|người thuê nhà
+landlord|n|chủ nhà
+deposit|n|tiền đặt cọc|A deposit of two hundred pounds.
+lease|n|hợp đồng thuê|A twelve-month lease.
+rent|n|tiền thuê nhà
+furnished|adj|có sẵn nội thất
+utilities|n|điện nước, tiện ích
+neighbourhood|n|khu dân cư
+commute|v|đi lại hằng ngày|She commutes to work by train.
+broadband|n|internet băng thông rộng
+refund|n|tiền hoàn lại
+maintenance|n|bảo trì`},
+{id:'l-campus',sk:'listening',icon:'🏫',name:'Campus & Study',desc:'Đời sống đại học (Part 3)',raw:`
+lecture|n|bài giảng
+seminar|n|buổi thảo luận nhóm
+tutorial|n|buổi học nhóm nhỏ
+assignment|n|bài tập lớn
+deadline|n|hạn chót|The deadline is next Friday.
+dissertation|n|luận văn
+supervisor|n|người hướng dẫn
+enrol|v|đăng ký nhập học
+tuition fees|n|học phí
+scholarship|n|học bổng
+reference|n|tài liệu tham khảo
+plagiarism|n|đạo văn
+extension|n|sự gia hạn
+handout|n|tài liệu phát tay`},
+{id:'l-travel',sk:'listening',icon:'🧳',name:'Travel & Events',desc:'Du lịch, đặt chỗ, sự kiện (Part 1-2)',raw:`
+itinerary|n|lịch trình
+excursion|n|chuyến tham quan
+brochure|n|tờ rơi, sách giới thiệu
+reservation|n|đặt chỗ
+fare|n|tiền vé
+depart|v|khởi hành
+destination|n|điểm đến
+luggage|n|hành lý
+boarding pass|n|thẻ lên máy bay
+souvenir|n|quà lưu niệm
+guided tour|n|chuyến tham quan có hướng dẫn
+admission fee|n|phí vào cửa`},
+{id:'l-map',sk:'listening',icon:'🗺️',name:'Map & Directions',desc:'Từ chỉ đường cho dạng Map Labelling',raw:`
+roundabout|n|bùng binh|Turn left at the roundabout.
+junction|n|ngã ba|
+crossroads|n|ngã tư
+opposite|prep|đối diện|The cafe is opposite the library.
+adjacent to|phr|kề bên, liền kề|The gym is adjacent to the pool.|next to
+pedestrian crossing|n|vạch qua đường
+car park|n|bãi đỗ xe
+entrance|n|lối vào
+pavement|n|vỉa hè
+flyover|n|cầu vượt`},
+
+{id:'s-idiom',sk:'speaking',icon:'🎭',name:'Idioms',desc:'Thành ngữ tự nhiên cho Speaking Part 1-3',raw:`
+a piece of cake|idiom|dễ như ăn bánh|The test was a piece of cake.
+once in a blue moon|idiom|hiếm khi|I eat out once in a blue moon.
+under the weather|idiom|hơi mệt, không khỏe
+hit the books|idiom|học chăm chỉ|I need to hit the books tonight.
+break the ice|idiom|phá vỡ sự ngại ngùng
+on the same page|idiom|cùng quan điểm
+the best of both worlds|idiom|lợi cả đôi đường
+cost an arm and a leg|idiom|rất đắt đỏ
+get cold feet|idiom|chùn bước, thấy sợ
+a blessing in disguise|idiom|trong cái rủi có cái may
+burn the midnight oil|idiom|thức khuya làm việc
+spill the beans|idiom|tiết lộ bí mật`},
+{id:'s-fill',sk:'speaking',icon:'💭',name:'Fillers & Phrases',desc:'Câu nối để nói trôi chảy, đỡ ấp úng',raw:`
+to be honest|phr|nói thật là|To be honest, I’m not a big fan of it.
+let me think|phr|để mình nghĩ đã
+as far as I’m concerned|phr|theo quan điểm của tôi
+what I mean is|phr|ý mình là
+if I had to choose|phr|nếu phải chọn
+to be more specific|phr|nói cụ thể hơn
+that’s a tough one|phr|câu này khó đấy
+come to think of it|phr|nghĩ lại thì
+it depends on|phr|tùy thuộc vào
+speaking of which|phr|nhắc mới nhớ
+not necessarily|phr|không hẳn vậy
+I’d say that|phr|mình cho rằng`},
+{id:'s-feel',sk:'speaking',icon:'🌈',name:'Feelings & Describing',desc:'Tính từ miêu tả cảm xúc, nơi chốn',raw:`
+thrilled|adj|rất hào hứng|excited
+overwhelmed|adj|choáng ngợp
+nostalgic|adj|hoài niệm
+reluctant|adj|miễn cưỡng
+exhausted|adj|kiệt sức|worn out
+sentimental value|n|giá trị tình cảm
+picturesque|adj|đẹp như tranh
+bustling|adj|nhộn nhịp|lively
+tranquil|adj|yên bình|peaceful
+cosy|adj|ấm cúng
+breathtaking|adj|ngoạn mục, đẹp nghẹt thở|stunning
+vibrant|adj|sôi động, rực rỡ`},
+
+{id:'t-env',sk:'topic',icon:'🌳',name:'Environment',desc:'Môi trường & biến đổi khí hậu',raw:`
+global warming|n|sự nóng lên toàn cầu
+greenhouse gas|n|khí nhà kính
+renewable energy|n|năng lượng tái tạo|Solar is a renewable energy source.
+deforestation|n|nạn phá rừng
+carbon footprint|n|dấu chân carbon
+fossil fuels|n|nhiên liệu hóa thạch
+pollution|n|ô nhiễm
+sustainable|adj|bền vững
+recycle|v|tái chế
+endangered species|n|loài có nguy cơ tuyệt chủng
+landfill|n|bãi chôn lấp rác
+conservation|n|sự bảo tồn`},
+{id:'t-tech',sk:'topic',icon:'💻',name:'Technology',desc:'Công nghệ & đời sống số',raw:`
+artificial intelligence|n|trí tuệ nhân tạo
+automation|n|tự động hóa
+cybersecurity|n|an ninh mạng
+digital divide|n|khoảng cách số
+innovation|n|sự đổi mới
+obsolete|adj|lỗi thời|Typewriters are now obsolete.|outdated
+breakthrough|n|bước đột phá
+addictive|adj|gây nghiện
+privacy|n|quyền riêng tư
+wearable|n|thiết bị đeo được
+e-commerce|n|thương mại điện tử
+remote working|n|làm việc từ xa`},
+{id:'t-edu',sk:'topic',icon:'🎒',name:'Education',desc:'Giáo dục, trường học',raw:`
+curriculum|n|chương trình học
+compulsory|adj|bắt buộc|Education is compulsory until sixteen.|mandatory
+literacy|n|khả năng đọc viết
+extracurricular|adj|ngoại khóa
+vocational training|n|đào tạo nghề
+peer pressure|n|áp lực từ bạn bè
+rote learning|n|học vẹt
+higher education|n|giáo dục đại học
+distance learning|n|học từ xa
+academic performance|n|kết quả học tập
+critical thinking|n|tư duy phản biện
+lifelong learning|n|học tập suốt đời`},
+{id:'t-health',sk:'topic',icon:'🍎',name:'Health',desc:'Sức khỏe, lối sống',raw:`
+obesity|n|béo phì
+sedentary lifestyle|n|lối sống ít vận động
+balanced diet|n|chế độ ăn cân bằng
+life expectancy|n|tuổi thọ trung bình
+chronic disease|n|bệnh mãn tính
+mental well-being|n|sức khỏe tinh thần
+preventive|adj|mang tính phòng ngừa
+epidemic|n|dịch bệnh
+nutrition|n|dinh dưỡng
+immune system|n|hệ miễn dịch
+junk food|n|đồ ăn vặt, thức ăn nhanh
+healthcare system|n|hệ thống y tế`},
+{id:'t-work',sk:'topic',icon:'💼',name:'Work & Economy',desc:'Công việc, kinh tế',raw:`
+unemployment|n|thất nghiệp
+workforce|n|lực lượng lao động
+work-life balance|n|cân bằng công việc – cuộc sống
+income inequality|n|bất bình đẳng thu nhập
+cost of living|n|chi phí sinh hoạt
+promotion|n|sự thăng chức
+entrepreneur|n|doanh nhân
+globalisation|n|toàn cầu hóa
+inflation|n|lạm phát
+job satisfaction|n|sự hài lòng với công việc
+flexible hours|n|giờ làm linh hoạt
+career prospects|n|triển vọng nghề nghiệp`},
+{id:'t-soc',sk:'topic',icon:'🏙️',name:'Society & Crime',desc:'Xã hội, đô thị hóa, tội phạm',raw:`
+crime rate|n|tỷ lệ tội phạm
+juvenile delinquency|n|phạm pháp ở tuổi vị thành niên
+rehabilitation|n|sự cải tạo
+discrimination|n|sự phân biệt đối xử
+poverty|n|nghèo đói
+ageing population|n|dân số già hóa
+homelessness|n|tình trạng vô gia cư
+urbanisation|n|đô thị hóa
+migration|n|sự di cư
+law enforcement|n|thực thi pháp luật
+community|n|cộng đồng
+social cohesion|n|sự gắn kết xã hội`}
+];
+const DECK={};let ALLW=[];
+DECKS.forEach(d=>{d.words=d.raw.trim().split('\n').map(l=>{const p=l.split('|').map(s=>(s||'').trim());return{w:p[0],pos:p[1]||'',vi:p[2]||'',ex:p[3]||'',syn:p[4]||'',d:d.id}});DECK[d.id]=d;ALLW=ALLW.concat(d.words)});
+
+/* ---------- helpers + state ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ymd=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let S={known:{},xp:0,streak:0,last:'',today:'',todayN:0};
+try{const r=localStorage.getItem('pixelielts_v1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('pixelielts_v1',JSON.stringify(S))}catch(e){}};
+const isKnown=w=>!!(S.known[w.d]&&S.known[w.d][w.w]);
+const todayN=()=>S.today===ymd()?S.todayN:0;
+function touch(){const t=ymd();if(S.last!==t){const y=new Date();y.setDate(y.getDate()-1);S.streak=(S.last===ymd(y))?S.streak+1:1;S.last=t}if(S.today!==t){S.today=t;S.todayN=0}}
+function mark(w){touch();if(!isKnown(w)){(S.known[w.d]=S.known[w.d]||{})[w.w]=1;S.xp+=10;S.todayN++}save()}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- pixel mascot (cat) ---------- */
+const CAT=['..K......K..','.KOK....KOK.','.KOOKKKKOOK.','KOOOOOOOOOOK','KOOKOOOOKOOK','KOOKOOOOKOOK','KOPOOKKOOPOK','KOOOOOOOOOOK','.KOOOOOOOOK.','..KKKKKKKK..'];
+const PAL={K:'#3a2e4f',O:'#ffb86b',P:'#ff8fb1'};
+function sprite(px,rows){rows=rows||CAT;let r='';rows.forEach((row,y)=>{[...row].forEach((c,x)=>{if(PAL[c])r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+PAL[c]+'"/>'})});return '<svg class="spr" width="'+rows[0].length*px+'" height="'+rows.length*px+'" viewBox="0 0 '+rows[0].length+' '+rows.length+'" aria-hidden="true">'+r+'</svg>'}
+$('logoSpr').innerHTML=sprite(4);$('heroSpr').innerHTML=sprite(9);
+
+/* ---------- home ---------- */
+let tab='all';
+const MSG=['Meo! Hôm nay học vài từ nhé?','Mỗi ngày 10 từ, 1 tháng 300 từ!','Chưa thuộc cũng không sao, thẻ sẽ quay lại 🐾','Collocation dùng đúng là Band 7 liền!','Nghe phát âm bằng nút 🔊 nha'];
+function renderStats(){
+  $('cStreak').textContent='🔥 '+S.streak+' ngày';$('cXp').textContent='⭐ '+S.xp+' XP';$('cLv').textContent='Lv '+(Math.floor(S.xp/100)+1);
+  const n=Math.min(todayN(),10);$('goalTxt').textContent=n+'/10 từ';$('goalBar').style.width=(n*10)+'%';
+  const k=ALLW.filter(isKnown).length;$('totalTxt').textContent='Đã thuộc '+k+'/'+ALLW.length+' từ';
+}
+function renderHome(){
+  $('study').hidden=true;$('home').hidden=false;
+  $('bubble').textContent=MSG[Math.floor(Math.random()*MSG.length)];
+  $('tabs').innerHTML=['all'].concat(Object.keys(SK)).map(k=>'<button class="pxbtn tab" data-k="'+k+'" aria-pressed="'+(tab===k)+'">'+(k==='all'?'🎮 Tất cả':SK[k].i+' '+SK[k].n)+'</button>').join('');
+  $('grid').innerHTML=DECKS.filter(d=>tab==='all'||d.sk===tab).map(d=>{
+    const k=d.words.filter(isKnown).length,p=Math.round(k/d.words.length*100);
+    return '<div class="dk" role="button" tabindex="0" data-learn="'+d.id+'">'
+    +'<div class="hd"><div class="ic" style="background:'+SK[d.sk].c+'">'+d.icon+'</div><div><div class="sk">'+SK[d.sk].n.toUpperCase()+'</div><h3>'+esc(d.name)+'</h3></div></div>'
+    +'<div class="ds">'+esc(d.desc)+'</div>'
+    +'<div class="meter"><i style="width:'+p+'%"></i></div>'
+    +'<div class="row"><span>'+k+'/'+d.words.length+' từ'+(p===100?' ✨':'')+'</span><span class="btns"><button class="pxbtn green" data-learn="'+d.id+'">Học</button><button class="pxbtn blue" data-quiz="'+d.id+'">Quiz</button></span></div></div>'}).join('');
+  renderStats();window.scrollTo(0,0);
+}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-k]');if(b){tab=b.dataset.k;renderHome()}};
+$('grid').onclick=e=>{
+  const q=e.target.closest('[data-quiz]');if(q){e.stopPropagation();return startQuiz(q.dataset.quiz)}
+  const l=e.target.closest('[data-learn]');if(l)startDeck(l.dataset.learn)};
+$('grid').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.learn){e.preventDefault();startDeck(e.target.dataset.learn)}};
+$('logo').onclick=renderHome;$('back').onclick=renderHome;
+$('daily').onclick=()=>{let u=shuffle(ALLW.filter(w=>!isKnown(w)));if(!u.length)u=shuffle(ALLW);begin(u.slice(0,10),'Daily 10 ☀️','card')};
+let rs=0;$('reset').onclick=()=>{if(!rs){rs=1;$('reset').textContent='Bấm lần nữa để xóa hết';setTimeout(()=>{rs=0;$('reset').textContent='Xóa tiến độ'},3000)}else{S={known:{},xp:0,streak:0,last:'',today:'',todayN:0};save();rs=0;$('reset').textContent='Xóa tiến độ';renderHome()}};
+
+/* ---------- study session ---------- */
+let X=null;
+function startDeck(id){const d=DECK[id];let l=d.words.filter(w=>!isKnown(w));if(!l.length)l=d.words;begin(shuffle(l),d.icon+' '+d.name,'card')}
+function startQuiz(id){begin(DECK[id].words,DECK[id].icon+' Quiz: '+DECK[id].name,'quiz')}
+function begin(words,title,mode){
+  X={title,mode,pool:words,queue:words.map(w=>Object.assign({},w,{_r:0})),total:words.length,done:0,knownN:0,flip:false,locked:false,score:0,qi:0,qs:[]};
+  if(mode==='quiz'){X.qs=shuffle(words).slice(0,10);X.total=X.qs.length}
+  $('home').hidden=true;$('study').hidden=false;$('sTitle').textContent=title;window.scrollTo(0,0);
+  mode==='quiz'?renderQ():renderCard();
+}
+function head(){const n=X.mode==='quiz'?X.qi:X.done;$('sCount').textContent=Math.min(n+1,X.total)+'/'+X.total;$('sBar').style.width=(n/X.total*100)+'%'}
+function renderCard(){
+  head();$('sCount').textContent=X.done+'/'+X.total;
+  if(!X.queue.length)return finish();
+  const w=X.queue[0],d=DECK[w.d];
+  let face=X.flip
+   ?'<div class="fv">'+esc(w.vi)+'</div><div class="fs" style="background:var(--yellow)">'+esc(w.w)+'</div>'+(w.syn?'<div class="fs">≈ '+esc(w.syn)+'</div>':'')+(w.ex?'<div class="fe">“'+esc(w.ex)+'”</div>':'')
+   :'<div class="fw">'+esc(w.w)+'</div><div class="fp">'+esc(w.pos)+'</div><button class="say" id="say">🔊 Nghe</button><p class="tip" style="margin:0">Chạm để lật thẻ</p>';
+  $('stage').innerHTML='<div class="fc'+(X.flip?' flipped':'')+'" id="fc" tabindex="0"><div class="fc-tag">'+d.icon+' '+esc(d.name)+'</div>'+face+'</div>'
+   +'<div class="acts"><button class="pxbtn red" id="again">😵 Chưa thuộc<kbd>←</kbd></button><button class="pxbtn green" id="know">😎 Đã thuộc<kbd>→</kbd></button></div>'
+   +'<p class="tip">Space/Enter để lật · ← → để chọn</p>';
+  $('fc').onclick=flip;$('again').onclick=again;$('know').onclick=know;
+  const s=$('say');if(s)s.onclick=e=>{e.stopPropagation();say(w.w)};
+}
+function flip(){X.flip=!X.flip;renderCard()}
+function know(){const w=X.queue.shift();mark(w);X.done++;X.knownN++;X.flip=false;renderStats();renderCard()}
+function again(){const w=X.queue.shift();w._r++;if(w._r<=2)X.queue.push(w);else X.done++;X.flip=false;renderCard()}
+
+function renderQ(){
+  head();X.locked=false;
+  const q=X.qs[X.qi];if(!q)return finish();
+  const dks=new Set(X.qs.map(w=>w.d));let pool=ALLW.filter(w=>dks.has(w.d)&&w.vi!==q.vi);if(pool.length<3)pool=ALLW.filter(w=>w.vi!==q.vi);
+  X.opts=shuffle(shuffle(pool).slice(0,3).concat([q]));
+  $('stage').innerHTML='<div class="fc" style="cursor:default"><div class="fc-tag">Câu '+(X.qi+1)+' · chọn nghĩa đúng</div><div class="fw">'+esc(q.w)+'</div><div class="fp">'+esc(q.pos)+'</div><button class="say" id="say">🔊 Nghe</button></div>'
+   +'<div class="opts">'+X.opts.map((o,i)=>'<button class="pxbtn opt" data-i="'+i+'"><b>'+(i+1)+'</b>'+esc(o.vi)+'</button>').join('')+'</div><div class="fb" id="fb"></div>';
+  $('say').onclick=()=>say(q.w);
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+function pick(i){
+  if(X.locked||!X.opts[i])return;X.locked=true;
+  const q=X.qs[X.qi],ok=X.opts[i].vi===q.vi;
+  document.querySelectorAll('.opt').forEach((b,j)=>{if(X.opts[j].vi===q.vi)b.classList.add('ok');else if(j===i)b.classList.add('no')});
+  if(ok){X.score++;mark(q);S.xp+=5;save();renderStats()}
+  $('fb').innerHTML='<div>'+(ok?'🎉 Đúng rồi! +15 XP':'😿 Đáp án: <b>'+esc(q.vi)+'</b>')+(q.ex?'<br><small style="opacity:.8">“'+esc(q.ex)+'”</small>':'')+'</div><button class="pxbtn green" id="next">Tiếp →<kbd>Enter</kbd></button>';
+  $('next').onclick=()=>{X.qi++;renderQ()};$('next').focus();
+}
+function finish(){
+  X.done=X.total;$('sBar').style.width='100%';
+  const quiz=X.mode==='quiz',pct=quiz?X.score/X.total:1,stars=pct>=.9?3:pct>=.6?2:1;
+  $('stage').innerHTML='<div class="panel done">'+sprite(10)+'<h2>'+(quiz?'HOÀN THÀNH QUIZ!':'XONG BỘ THẺ!')+'</h2><div class="stars">'+'⭐'.repeat(stars)+'☆'.repeat(3-stars)+'</div>'
+   +'<p>'+(quiz?'Đúng '+X.score+'/'+X.total+' câu':'Đã thuộc '+X.knownN+' từ trong lượt này')+' · Tổng '+S.xp+' XP</p>'
+   +'<div class="acts"><button class="pxbtn blue" id="qz">🎯 Làm quiz</button><button class="pxbtn green" id="hm">🏠 Về trang chủ</button></div></div>';
+  $('hm').onclick=renderHome;
+  $('qz').onclick=()=>begin(X.pool,X.title.replace('Quiz: ','')+' · Quiz','quiz');
+  renderStats();
+}
+
+document.addEventListener('keydown',e=>{
+  if($('study').hidden||!X)return;
+  if(X.mode==='card'&&X.queue.length){
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}
+    else if(e.key==='ArrowRight')know();else if(e.key==='ArrowLeft')again();
+  }else if(X.mode==='quiz'){
+    if(/^[1-4]$/.test(e.key))pick(+e.key-1);
+    else if(e.key==='Enter'&&X.locked&&$('next')){e.preventDefault();$('next').click()}
+  }
+});
+renderHome();
+</script>
+</body>
+</html>
